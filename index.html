@@ -161,14 +161,14 @@
         <!-- [VIEW 3] 로그인 후 대시보드 ("무엇을 도와드릴까요?") -->
         <section id="dashboard-view" class="view-section max-w-5xl mx-auto px-6 py-12">
 
-            <!-- 1. 상단 인사 배너 + 사건 요약 + 4단계 전체 진행 바 -->
+            <!-- 1. 상단 인사 배너 + 자격 확인 + 임시저장/이어하기 + 4단계 전체 진행 바 -->
             <div class="bg-white rounded-3xl p-8 shadow-sm border border-black/10 mb-8 space-y-6">
                 <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
                             <span id="login-provider-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0066CC] text-[11px] font-bold">간편 인증 완료</span>
                             <span class="inline-block px-2.5 py-0.5 rounded-full bg-appleGray text-appleText text-[11px] font-semibold">사건번호 #AL-2026-084</span>
-                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold">대표 상속인 위임 진행</span>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold"><i class="fa-solid fa-user-check mr-1" aria-hidden="true"></i>법정 상속인 자격 확인됨</span>
                         </div>
                         <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-appleDark mt-2">
                             무엇을 도와드릴까요?
@@ -177,11 +177,14 @@
                             현재 <strong class="text-appleDark">고(故) 홍길동 님</strong> 사후 행정(선택 <strong id="top-org-count" class="text-appleDark">5개</strong> 기관)의 <strong class="text-[#0066CC]">서류 검증 및 보완 단계</strong>가 진행되고 있습니다.
                         </p>
                     </div>
-                    <div class="flex flex-wrap gap-3 shrink-0">
-                        <button type="button" onclick="openManualModal()" class="px-5 py-3 rounded-2xl bg-appleGray hover:bg-gray-200 text-appleDark font-bold text-xs transition border border-black/10">
-                            <i class="fa-solid fa-book-open mr-1.5" aria-hidden="true"></i>상속 절차 메뉴얼 열기
+                    <div class="flex flex-wrap gap-2.5 shrink-0">
+                        <button type="button" onclick="saveDraftState()" class="px-4 py-3 rounded-2xl bg-blue-50 hover:bg-blue-100 text-[#0066CC] font-bold text-xs transition border border-blue-200/80">
+                            <i class="fa-regular fa-bookmark mr-1.5" aria-hidden="true"></i>임시저장 · 이어하기
                         </button>
-                        <button type="button" onclick="switchView('landing-view')" class="px-4 py-3 rounded-2xl bg-white hover:bg-gray-50 text-appleText font-semibold text-xs transition border border-black/10">
+                        <button type="button" onclick="openManualModal()" class="px-4 py-3 rounded-2xl bg-appleGray hover:bg-gray-200 text-appleDark font-bold text-xs transition border border-black/10">
+                            <i class="fa-solid fa-book-open mr-1.5" aria-hidden="true"></i>상속 절차 메뉴얼
+                        </button>
+                        <button type="button" onclick="switchView('landing-view')" class="px-3.5 py-3 rounded-2xl bg-white hover:bg-gray-50 text-appleText font-semibold text-xs transition border border-black/10">
                             로그아웃
                         </button>
                     </div>
@@ -198,32 +201,40 @@
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                         <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
-                            <p class="font-bold text-emerald-900">1. 접수 및 위임 동의</p>
-                            <p class="text-emerald-700 mt-0.5">전자 위임 확인 완료</p>
+                            <p class="font-bold text-emerald-900">1. 접수 및 위임 범위 동의</p>
+                            <p class="text-emerald-700 mt-0.5">전자 서명 및 권한 확인 완료</p>
                         </div>
                         <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200">
-                            <p class="font-bold text-[#0066CC]">2. 서류 심사 및 보완</p>
-                            <p class="text-blue-700 mt-0.5">현재 진행 중</p>
+                            <p class="font-bold text-[#0066CC]">2. 서류 심사 및 OCR 검수</p>
+                            <p class="text-blue-700 mt-0.5">현재 진행 중 (임시저장 지원)</p>
                         </div>
                         <div class="p-2.5 rounded-xl bg-appleGray border border-black/5">
                             <p class="font-bold text-appleText">3. 우체국 내용증명 발송</p>
-                            <p class="text-gray-400 mt-0.5">서류 완료 후 즉시 발송</p>
+                            <p class="text-gray-400 mt-0.5">서류 완료 후 등기 추적 제공</p>
                         </div>
                         <div class="p-2.5 rounded-xl bg-appleGray border border-black/5">
-                            <p class="font-bold text-appleText">4. 기관 해지 및 환급 정산</p>
+                            <p class="font-bold text-appleText">4. 기관 해지 및 완료 확인서</p>
                             <p class="text-gray-400 mt-0.5">대기 중</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- OCR & 우체국 e-그린우편 작동 원리 요약 바 -->
-                <div class="p-4 rounded-2xl bg-appleGray/80 border border-black/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-                    <div class="flex items-center space-x-2.5">
-                        <span class="w-7 h-7 rounded-lg bg-white border border-black/10 flex items-center justify-center text-[#0066CC] shrink-0">
+                <!-- 사망신고 전·후 시점 차이 + 자동화 처리 원리 안내 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div class="p-4 rounded-2xl bg-appleGray/80 border border-black/5 flex items-start space-x-3">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-black/10 flex items-center justify-center text-[#0066CC] shrink-0 mt-0.5">
                             <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
                         </span>
                         <p class="text-appleText leading-relaxed">
-                            <strong class="text-appleDark">자동화 처리 원리:</strong> 업로드하신 서류에서 OCR이 필수 정보를 추출해 각 기관 해지 양식에 자동 병합한 뒤, <strong>우체국 e-그린우편(내용증명)</strong>으로 본사 등기 발송까지 원스톱 처리합니다.
+                            <strong class="text-appleDark">OCR & 우체국 발송 원리:</strong> 서류에서 OCR이 인적사항을 추출해 각 기관 해지 양식에 병합한 뒤, <strong>우체국 e-그린우편(내용증명)</strong>으로 등기 발송합니다.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-appleGray/80 border border-black/5 flex items-start space-x-3">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-black/10 flex items-center justify-center text-amber-600 shrink-0 mt-0.5">
+                            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+                        </span>
+                        <p class="text-appleText leading-relaxed">
+                            <strong class="text-appleDark">사망신고 전·후 시점 차이:</strong> 사망신고 직후에는 전산 반영(통상 3~7일) 전이므로 <strong>사망진단서 원본</strong>이 필수이며, 전산 반영 후에는 <strong>기본증명서(상세)</strong>로 사망 기록 확인이 가능합니다.
                         </p>
                     </div>
                 </div>
@@ -232,7 +243,7 @@
             <!-- 2. 본문 12컬럼 그리드 -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-                <!-- 좌측 사이드 컬럼 (4칸): 법적 기한, 채무 조회 경고, 공동상속인·예외 서류, 파기·보안 안내 -->
+                <!-- 좌측 사이드 컬럼 (4칸): 법적 기한, 채무 조회 경고, 공동상속인·비협조 예외, 대행 범위·전문가 연계, 보안·파기 -->
                 <div class="lg:col-span-4 space-y-5">
 
                     <!-- 상속 절차 핵심 기한 -->
@@ -281,33 +292,41 @@
                             <i class="fa-solid fa-scale-balanced text-amber-700 mr-1.5" aria-hidden="true"></i>채무(빚) 확인 전 예금 인출 주의
                         </p>
                         <p class="text-amber-900 leading-relaxed">
-                            대출·보증·미납 세금 등 채무가 재산보다 많을 가능성이 있다면, 예금 해지나 인출을 진행하기 전에 <strong>안심상속 원스톱 조회</strong> 후 <strong>3개월 내 한정승인·상속포기</strong>를 먼저 검토해야 합니다.
+                            대출·보증·미납 세금 등 채무가 재산보다 많을 가능성이 있다면, 예금 해지나 인출 전에 <strong>안심상속 원스톱 조회</strong> 후 <strong>3개월 내 한정승인·상속포기</strong>를 먼저 검토해야 합니다.
                         </p>
                     </div>
 
-                    <!-- 공동상속인 위임 및 예외 서류 안내 -->
+                    <!-- 공동상속인 위임 · 연락 두절 · 예외 서류 안내 -->
                     <div class="bg-white p-6 rounded-3xl border border-black/10 space-y-3 text-xs">
-                        <p class="font-bold text-appleDark"><i class="fa-solid fa-users text-[#0066CC] mr-1.5" aria-hidden="true"></i>공동상속인 · 예외 상황 추가 서류</p>
+                        <p class="font-bold text-appleDark"><i class="fa-solid fa-users text-[#0066CC] mr-1.5" aria-hidden="true"></i>공동상속인 · 예외 상황 가이드</p>
                         <ul class="space-y-2 text-appleText list-disc pl-4 leading-relaxed">
-                            <li><strong class="text-appleDark">공동상속인 다수:</strong> 예금 잔액 반환 시 상속인 전원의 인감증명서(또는 본인서명사실확인서)와 분할협의서 동의가 필요합니다.</li>
-                            <li><strong class="text-appleDark">미성년 상속인:</strong> 친권자(법정대리인) 동의서 또는 이해상반 행위 시 특별대리인 선임 심판문이 추가됩니다.</li>
-                            <li><strong class="text-appleDark">해외 체류 상속인:</strong> 재외공관(영사관) 공증 위임장 및 아포스티유 확인서가 필요합니다.</li>
+                            <li><strong class="text-appleDark">공동상속인 합의 범위:</strong> 통신·구독 등 단순 해지는 상속인 1인 위임으로 가능하나, 예금 잔액 반환은 상속인 전원의 인감증명서와 분할협의서가 필요합니다.</li>
+                            <li><strong class="text-appleDark">연락 두절·비협조 시:</strong> 공동상속인 중 연락이 닿지 않거나 합의가 지연되는 경우, 해당 금융 예금 반환은 보류되고 단순 회선·구독 해지 건만 우선 진행됩니다.</li>
+                            <li><strong class="text-appleDark">미성년·해외 상속인:</strong> 미성년자는 친권자(또는 특별대리인) 서류가, 해외 체류자는 영사관 공증 위임장이 추가됩니다.</li>
                         </ul>
                     </div>
 
-                    <!-- 보안 및 서류 파기 일정 -->
+                    <!-- 업무 범위 경계 및 전문가 연계 안내 -->
                     <div class="bg-white p-6 rounded-3xl border border-black/10 space-y-2.5 text-xs">
-                        <p class="font-bold text-appleDark"><i class="fa-solid fa-shield-halved text-emerald-700 mr-1.5" aria-hidden="true"></i>서류 보안 및 자동 영구 파기</p>
+                        <p class="font-bold text-appleDark"><i class="fa-solid fa-handshake-angle text-appleDark mr-1.5" aria-hidden="true"></i>서비스 업무 경계 및 전문가 연계</p>
                         <p class="text-appleText leading-relaxed">
-                            신분증 주민등록번호 뒷자리는 자동 마스킹 처리되며, 모든 민감 서류는 암호화 보관 후 <strong>우체국 등기 발송 및 기관 해지 완료일로부터 7일 이내 복구 불가능한 방식으로 영구 파기</strong>됩니다.
+                            After-Life는 적법한 위임에 기반한 <strong>사후 행정 서류 작성 및 우편 발송 대행</strong>을 수행합니다. 상속세 세무 신고, 법원 상속포기·한정승인 심판, 상속인 간 분쟁 조정이 필요한 경우 제휴 세무사·법무사 및 관할 가정법원·대한법률구조공단 상담을 연계해 드립니다.
+                        </p>
+                    </div>
+
+                    <!-- 보안 · 부정 신청 방지 · 서류 파기 일정 -->
+                    <div class="bg-white p-6 rounded-3xl border border-black/10 space-y-2.5 text-xs">
+                        <p class="font-bold text-appleDark"><i class="fa-solid fa-shield-halved text-emerald-700 mr-1.5" aria-hidden="true"></i>부정 신청 방지 및 자동 영구 파기</p>
+                        <p class="text-appleText leading-relaxed">
+                            권한 없는 제3자의 이중 위임·서류 도용을 막기 위해 본인 인증과 가족관계증명서 대조 이력을 기록합니다. 신분증 뒷자리는 마스킹 처리되며, 모든 서류는 <strong>대행 완료일로부터 7일 이내 영구 파기</strong>됩니다.
                         </p>
                     </div>
                 </div>
 
-                <!-- 우측 메인 컬럼 (8칸): 서류 심사 현황 + 정리 대상 장바구니 + 환급·알림·신청 폼 + FAQ -->
+                <!-- 우측 메인 컬럼 (8칸) -->
                 <div class="lg:col-span-8 space-y-6">
 
-                    <!-- A. 필수 서류 업로드 및 실시간 심사 현황 -->
+                    <!-- A. 필수 서류 업로드 + 온라인/오프라인 발급 구분 + 실시간 심사 현황 -->
                     <div class="bg-white p-8 rounded-3xl border border-black/10 shadow-sm">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <h3 class="font-bold text-lg text-appleDark">필수 서류 업로드 및 실시간 심사 현황</h3>
@@ -326,9 +345,9 @@
                                     <div class="flex items-center space-x-3">
                                         <span class="w-3.5 h-3.5 rounded-full bg-emerald-600 inline-block shrink-0" role="img" aria-label="초록색 표시등: 서류 심사 성공"></span>
                                         <div>
-                                            <div class="flex items-center gap-2">
+                                            <div class="flex flex-wrap items-center gap-1.5">
                                                 <p class="font-bold text-sm text-appleDark">사망진단서 (또는 사체검안서)</p>
-                                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white text-appleText border border-black/10">병원·장례식장 발급</span>
+                                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white text-appleText border border-black/10">오프라인 · 병원·장례식장 발급</span>
                                             </div>
                                             <p class="text-xs text-appleText mt-0.5">필요 이유: 고인의 사망 사실 및 사망 일시 공식 증빙</p>
                                         </div>
@@ -346,9 +365,9 @@
                                     <div class="flex items-center space-x-3">
                                         <span class="w-3.5 h-3.5 rounded-full bg-amber-400 inline-block shrink-0" role="img" aria-label="노란색 표시등: 서류 심사 중"></span>
                                         <div>
-                                            <div class="flex items-center gap-2">
+                                            <div class="flex flex-wrap items-center gap-1.5">
                                                 <p class="font-bold text-sm text-appleDark">가족관계증명서 (상세)</p>
-                                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white text-appleText border border-black/10">정부24·주민센터 발급</span>
+                                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-[#0066CC] border border-blue-200/70">온라인 · 대법원 전자가족관계등록시스템 무료</span>
                                             </div>
                                             <p class="text-xs text-appleText mt-0.5">필요 이유: 신청인과 고인의 법적 친족 관계 및 선순위 상속인 확인</p>
                                         </div>
@@ -366,9 +385,9 @@
                                     <div class="flex items-center space-x-3">
                                         <span id="dot-doc-3" class="w-3.5 h-3.5 rounded-full bg-red-600 inline-block shrink-0" role="img" aria-label="빨간색 표시등: 서류 재 전송 바람"></span>
                                         <div>
-                                            <div class="flex items-center gap-2">
+                                            <div class="flex flex-wrap items-center gap-1.5">
                                                 <p class="font-bold text-sm text-appleDark">유족(위임자) 신분증 사본</p>
-                                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white text-appleText border border-black/10">주민등록증·운전면허증</span>
+                                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white text-appleText border border-black/10">직접 촬영 · 주민등록증·운전면허증</span>
                                             </div>
                                             <p class="text-xs text-appleText mt-0.5">필요 이유: 전자 위임장 작성자 본인 실명 및 주소지 확인</p>
                                         </div>
@@ -392,9 +411,9 @@
                                     <div class="flex items-center space-x-3">
                                         <span id="dot-doc-4" class="w-3.5 h-3.5 rounded-full bg-gray-400 inline-block shrink-0" role="img" aria-label="회색 표시등: 서류 미제출"></span>
                                         <div>
-                                            <div class="flex items-center gap-2">
+                                            <div class="flex flex-wrap items-center gap-1.5">
                                                 <p class="font-bold text-sm text-appleDark">기본증명서 (상세) 및 인감증명서</p>
-                                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white text-appleText border border-black/10">본인서명사실확인서 대체 가능</span>
+                                                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-[#0066CC] border border-blue-200/70">온라인·방문 병행 발급</span>
                                             </div>
                                             <p class="text-xs text-appleText mt-0.5">필요 이유: 고인 사망 기록 최종 확인 및 금융·통신사 해지 위임 효력 발생</p>
                                         </div>
@@ -408,17 +427,44 @@
                                     </div>
                                 </div>
                                 <div id="desc-doc-4" class="pt-2 border-t border-black/5 text-[11px] text-appleText">
-                                    <i class="fa-solid fa-circle-info text-[#0066CC] mr-1" aria-hidden="true"></i>발급 팁: 고인 기준 기본증명서(상세)는 정부24에서 무료 발급 가능하며, 유족 본인의 인감증명서(또는 본인서명사실확인서)는 가까운 주민센터에서 발급받을 수 있습니다.
+                                    <i class="fa-solid fa-circle-info text-[#0066CC] mr-1" aria-hidden="true"></i>발급 구분 팁: <strong>기본증명서(상세)</strong>는 온라인(전자가족관계등록시스템)에서 무료 발급 가능하며, <strong>인감증명서</strong>는 주민센터 방문 발급(또는 정부24 본인서명사실확인서 온라인 대체)이 필요합니다.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- OCR 자동 인식 결과 수동 검수·수정 블록 -->
+                        <div class="mt-6 p-5 rounded-2xl bg-blue-50/60 border border-blue-200/80 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <p class="font-bold text-xs text-appleDark flex items-center">
+                                    <i class="fa-solid fa-eye text-[#0066CC] mr-1.5" aria-hidden="true"></i>OCR 자동 추출 데이터 수동 검수 (오인식 방지)
+                                </p>
+                                <span class="text-[11px] font-semibold text-[#0066CC]">불확실한 항목은 직접 수정 가능</span>
+                            </div>
+                            <p class="text-[11px] text-appleText leading-relaxed">
+                                스캔 화질이나 글씨체로 인한 OCR 오인식을 막기 위해 추출된 핵심 정보를 확인해 주세요. 수정한 내용은 우체국 내용증명 및 기관 해지 신청서에 즉시 반영됩니다.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                                <div>
+                                    <label for="ocr-deceased" class="block text-[11px] font-semibold text-appleText mb-1">피상속인(고인) 성명</label>
+                                    <input type="text" id="ocr-deceased" value="홍길동" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white font-semibold text-appleDark">
+                                </div>
+                                <div>
+                                    <label for="ocr-death-date" class="block text-[11px] font-semibold text-appleText mb-1">사망 연월일 (확인 필요)</label>
+                                    <input type="text" id="ocr-death-date" value="2026-11-18" class="w-full px-3 py-2 rounded-xl border border-amber-400 bg-amber-50/50 font-semibold text-appleDark">
+                                </div>
+                                <div>
+                                    <label for="ocr-relation" class="block text-[11px] font-semibold text-appleText mb-1">신청인과의 관계</label>
+                                    <input type="text" id="ocr-relation" value="직계비속 (자녀)" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white font-semibold text-appleDark">
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- B. 정리 대상 기관 '장바구니' 및 수수료 산정 -->
+                    <!-- B. 정리 대상 기관 '장바구니' (디지털 유산 포함) + 연쇄 해지 체크 + 수수료 산정 -->
                     <div class="bg-white p-8 rounded-3xl border border-black/10 shadow-sm space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <h3 class="font-bold text-lg text-appleDark">정리·해지 대상 기관 장바구니</h3>
+                                <h3 class="font-bold text-lg text-appleDark">정리·해지 대상 기관 및 디지털 계정 장바구니</h3>
                                 <p class="text-xs text-appleText mt-0.5">일괄 대행을 요청할 기관을 선택하세요. 기본 5개 기관까지 29,900원 묶음 요금이 적용됩니다.</p>
                             </div>
                             <button type="button" onclick="openPolicyModal('refund')" class="text-xs font-semibold text-[#0066CC] hover:underline">접수 전 100% 환불 기준</button>
@@ -456,17 +502,25 @@
                             <label class="flex items-center justify-between p-3.5 rounded-2xl bg-appleGray border border-black/5 cursor-pointer hover:bg-gray-200/60 transition">
                                 <span class="flex items-center space-x-2.5 font-semibold text-appleDark">
                                     <input type="checkbox" checked onchange="recalcFee()" class="org-chk w-4 h-4 rounded border-gray-400 text-[#0066CC]">
-                                    <span>넷플릭스 (정기결제 멤버십 해지)</span>
+                                    <span>넷플릭스 · 정기구독 멤버십 해지</span>
                                 </span>
                                 <span class="text-[11px] text-appleText">구독</span>
                             </label>
                             <label class="flex items-center justify-between p-3.5 rounded-2xl bg-appleGray border border-black/5 cursor-pointer hover:bg-gray-200/60 transition">
                                 <span class="flex items-center space-x-2.5 font-semibold text-appleDark">
                                     <input type="checkbox" onchange="recalcFee()" class="org-chk w-4 h-4 rounded border-gray-400 text-[#0066CC]">
-                                    <span>유튜브 프리미엄 (구독 해지 요청)</span>
+                                    <span>네이버·구글 디지털 유산(추모·계정 정리)</span>
                                 </span>
-                                <span class="text-[11px] text-appleText">구독</span>
+                                <span class="text-[11px] text-appleText">디지털유산</span>
                             </label>
+                        </div>
+
+                        <!-- 자동이체·신용카드·구독 연쇄 해지 체크 팁 -->
+                        <div class="p-4 rounded-2xl bg-appleGray border border-black/5 text-xs space-y-1.5">
+                            <p class="font-bold text-appleDark"><i class="fa-solid fa-link-slash text-appleDark mr-1.5" aria-hidden="true"></i>연쇄 결제 누수 방지 체크 (자동이체 · 신용카드 · 디지털 유산)</p>
+                            <p class="text-appleText leading-relaxed">
+                                주거래 예금 계좌나 휴대폰 회선을 먼저 해지하면, 연결된 <strong>공과금 자동이체·신용카드 정기결제·클라우드 유료 구독</strong>에서 연체료가 발생할 수 있습니다. 카드사 및 주요 온라인 계정(SNS·메일·클라우드) 정리 요청서를 함께 발송하여 연쇄 청구를 차단합니다.
+                            </p>
                         </div>
 
                         <div class="p-4 rounded-2xl bg-appleDark text-white flex flex-wrap items-center justify-between gap-4">
@@ -478,10 +532,32 @@
                         </div>
                     </div>
 
-                    <!-- C. 키보드로 작동하는 최소 필수 신청 정보 + 환급금 수령 계좌 + 알림 채널 폼 -->
+                    <!-- C. 우체국 등기 추적 · 처리 기한 · 해지 완료 증빙 보관 안내 -->
+                    <div class="bg-white p-8 rounded-3xl border border-black/10 shadow-sm space-y-4 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-bold text-base text-appleDark">우체국 등기 발송 추적 및 완료 증빙 보관 안내</h3>
+                            <span class="px-2.5 py-1 rounded-full bg-appleGray text-appleText font-semibold text-[11px]">발송 후 실시간 조회 지원</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-2xl bg-appleGray space-y-1.5">
+                                <p class="font-bold text-appleDark">1. 등기 번호 및 발송 확인서</p>
+                                <p class="text-appleText leading-relaxed">서류 심사 통과 즉시 우체국 e-그린우편으로 내용증명이 발송되며, 대시보드에서 등기번호와 배달 완료 영수증을 확인할 수 있습니다.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-appleGray space-y-1.5">
+                                <p class="font-bold text-appleDark">2. 기관별 처리 기한 및 독촉</p>
+                                <p class="text-appleText leading-relaxed">기관 내부 검토는 통상 3~10영업일이 소요됩니다. 배달 완료 후 10영업일 이상 회신이 없는 기관은 플랫폼에서 1회 무료 재발송·접수 확인을 지원합니다.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-appleGray space-y-1.5">
+                                <p class="font-bold text-appleDark">3. 해지 완료 확인서 통합 발급</p>
+                                <p class="text-appleText leading-relaxed">추후 상속세 신고나 가족 간 정산 증빙으로 활용할 수 있도록 기관별 처리 결과(해지 완료·환급 정산 내역)를 PDF 리포트로 내려받을 수 있습니다.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- D. 키보드로 작동하는 최소 필수 신청 정보 + 환급금 수령 계좌 + 전자 위임 범위 동의 폼 -->
                     <form onsubmit="submitClaimForm(event)" class="bg-white p-8 rounded-3xl border border-black/10 shadow-sm space-y-5" aria-label="상속 대행 최소 필수 정보 및 환급 계좌 입력 폼">
                         <div>
-                            <h3 class="font-bold text-lg text-appleDark">최소 필수 신청 정보 및 환급 정산 설정</h3>
+                            <h3 class="font-bold text-lg text-appleDark">최소 필수 신청 정보 · 환급 정산 및 전자 위임 동의</h3>
                             <p class="text-xs text-appleText mt-0.5">Tab 키와 Enter 키만으로 모든 항목 입력 및 제출이 가능합니다.</p>
                         </div>
 
@@ -535,24 +611,33 @@
                                 </label>
                                 <label class="inline-flex items-center space-x-2 cursor-pointer">
                                     <input type="checkbox" class="w-4 h-4 rounded border-gray-400 text-[#0066CC]">
-                                    <span>이메일 (등기 영수증 첨부)</span>
+                                    <span>이메일 (등기 영수증·완료 확인서 첨부)</span>
                                 </label>
                             </div>
                         </div>
 
-                        <div class="pt-2">
-                            <label class="flex items-center space-x-2.5 text-xs cursor-pointer">
-                                <input type="checkbox" id="form-confirm-chk" required class="w-4 h-4 rounded border-gray-400 text-[#0066CC]">
-                                <span class="text-appleText">입력한 정보는 사후 행정 위임, 우체국 발송 및 환급 정산 목적으로만 사용됨을 확인합니다.</span>
+                        <!-- 전자 위임장 서명 및 위임 범위 명시 체크박스 -->
+                        <div class="pt-4 border-t border-gray-100 space-y-2.5">
+                            <div class="p-3.5 rounded-2xl bg-appleGray text-[11px] text-appleText leading-relaxed">
+                                <strong class="text-appleDark">[전자 위임 범위 명시]</strong> 위임 범위는 선택한 기관에 대한 <strong>① 계약 해지 신청서 작성, ② 증빙 서류 제출, ③ 우체국 e-그린우편 내용증명 발송 대행</strong>에 한정되며, 현금 직접 수령 권한은 포함되지 않습니다(환급금은 지정하신 상속인 본인 계좌로 직접 입금).
+                            </div>
+                            <label class="flex items-start space-x-2.5 text-xs cursor-pointer">
+                                <input type="checkbox" id="form-confirm-chk" required class="mt-0.5 w-4 h-4 rounded border-gray-400 text-[#0066CC]">
+                                <span class="text-appleText">본인은 적법한 상속인으로서 위 전자 위임 범위와 최소 필수 정보 활용에 동의하며 전자서명을 완료합니다.</span>
                             </label>
                         </div>
 
-                        <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0066CC] hover:bg-[#0055B3] text-white font-bold text-xs transition shadow-sm">
-                            서류 심사 요청 및 일괄 대행 접수하기
-                        </button>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button" onclick="saveDraftState()" class="py-3.5 rounded-xl bg-appleGray hover:bg-gray-200 text-appleDark font-bold text-xs transition border border-black/10">
+                                임시저장 후 나중에 이어하기
+                            </button>
+                            <button type="submit" class="sm:col-span-2 py-3.5 rounded-xl bg-[#0066CC] hover:bg-[#0055B3] text-white font-bold text-xs transition shadow-sm">
+                                서류 심사 요청 및 일괄 대행 접수하기
+                            </button>
+                        </div>
                     </form>
 
-                    <!-- D. 자주 묻는 질문 (FAQ) -->
+                    <!-- E. 자주 묻는 질문 (FAQ) -->
                     <div class="bg-white p-8 rounded-3xl border border-black/10 shadow-sm space-y-4">
                         <h3 class="font-bold text-base text-appleDark">자주 묻는 질문 (FAQ)</h3>
                         <div class="divide-y divide-gray-100 text-xs">
@@ -567,20 +652,29 @@
                             </details>
                             <details class="py-3 group">
                                 <summary class="font-bold text-appleDark cursor-pointer list-none flex items-center justify-between">
+                                    <span>Q. 서류를 한 번에 다 못 구했는데 중간에 저장할 수 있나요?</span>
+                                    <i class="fa-solid fa-chevron-down text-[10px] text-appleText group-open:rotate-180 transition"></i>
+                                </summary>
+                                <p class="text-appleText mt-2 leading-relaxed">
+                                    가능합니다. 상단 또는 폼 하단의 <strong>'임시저장 · 이어하기'</strong> 버튼을 누르면 현재까지 업로드한 서류 상태와 선택한 기관 장바구니가 저장되어, 주민센터나 병원에서 나머지 서류를 발급받은 뒤 이어서 제출할 수 있습니다.
+                                </p>
+                            </details>
+                            <details class="py-3 group">
+                                <summary class="font-bold text-appleDark cursor-pointer list-none flex items-center justify-between">
+                                    <span>Q. 고인의 네이버·구글·SNS 같은 디지털 계정도 정리할 수 있나요?</span>
+                                    <i class="fa-solid fa-chevron-down text-[10px] text-appleText group-open:rotate-180 transition"></i>
+                                </summary>
+                                <p class="text-appleText mt-2 leading-relaxed">
+                                    플랫폼별 사후 계정 정책(추모 전환·계정 삭제·유족 요청 접수)에 따라 유족 증빙 서류를 첨부해 공식 사후 계정 처리 신청서를 대신 접수해 드립니다. 단, 개인정보 보호법상 타인의 비밀번호 열람이나 비공개 메시지 복원은 제공되지 않습니다.
+                                </p>
+                            </details>
+                            <details class="py-3 group">
+                                <summary class="font-bold text-appleDark cursor-pointer list-none flex items-center justify-between">
                                     <span>Q. 서류 심사 중 서비스 이용을 취소하면 환불되나요?</span>
                                     <i class="fa-solid fa-chevron-down text-[10px] text-appleText group-open:rotate-180 transition"></i>
                                 </summary>
                                 <p class="text-appleText mt-2 leading-relaxed">
                                     네. 서류 검토 단계 및 우체국 e-그린우편 내용증명 발송이 시작되기 전에는 언제든지 결제 수수료 100% 전액 환불이 가능합니다.
-                                </p>
-                            </details>
-                            <details class="py-3 group">
-                                <summary class="font-bold text-appleDark cursor-pointer list-none flex items-center justify-between">
-                                    <span>Q. 제출한 가족관계증명서와 신분증은 어떻게 보관되나요?</span>
-                                    <i class="fa-solid fa-chevron-down text-[10px] text-appleText group-open:rotate-180 transition"></i>
-                                </summary>
-                                <p class="text-appleText mt-2 leading-relaxed">
-                                    모든 파일은 전송 구간과 저장소에서 암호화 처리되며, 신청하신 기관의 해지 대행 처리가 완료된 날로부터 7일 이내에 복구 불가능한 방식으로 자동 영구 파기됩니다.
                                 </p>
                             </details>
                         </div>
@@ -730,6 +824,12 @@
             document.getElementById('basket-fee').textContent = fee.toLocaleString();
         }
 
+        function saveDraftState() {
+            const name = document.getElementById('heir-name').value || '신청자';
+            const orgCount = document.getElementById('basket-count').textContent;
+            alert(name + ' 님의 현재 서류 심사 현황(' + submittedDocs + '/4건)과 선택 기관(' + orgCount + ') 내역이 임시저장되었습니다. 언제든 다시 접속해 이어서 진행하실 수 있습니다.');
+        }
+
         function switchView(viewId) {
             document.querySelectorAll('.view-section').forEach(section => {
                 section.classList.remove('active');
@@ -804,7 +904,7 @@
             e.preventDefault();
             const name = document.getElementById('heir-name').value;
             const count = document.getElementById('basket-count').textContent;
-            alert(name + ' 님의 최소 필수 정보와 ' + count + ' 일괄 대행 신청이 안전하게 접수되었습니다. 서류 검증이 완료되는 즉시 우체국 e-그린우편으로 발송됩니다.');
+            alert(name + ' 님의 전자 위임 동의 및 ' + count + ' 일괄 대행 신청이 접수되었습니다. 서류 검증 완료 즉시 우체국 e-그린우편으로 발송되며 등기 추적 번호가 발급됩니다.');
         }
 
         const policyContents = {
