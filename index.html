@@ -52,7 +52,7 @@
             <a href="#top" onclick="handleLogoClick(); return false;" class="font-bold text-sm tracking-tight text-appleDark flex items-center space-x-2 rounded px-1 py-0.5">
                 <span class="w-5 h-5 rounded-full bg-appleDark text-white flex items-center justify-center text-[10px] font-extrabold" aria-hidden="true">A</span>
                 <span>After-Life</span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-black/5 text-appleText">v2.1</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-black/5 text-appleText">v2.3</span>
             </a>
             <nav class="hidden md:flex items-center space-x-8 text-appleText" aria-label="메인 네비게이션">
                 <button type="button" onclick="handleLogout()" class="hover:text-appleDark transition">서비스 개요</button>
@@ -60,11 +60,9 @@
                 <button type="button" onclick="goToDashboardOrLogin()" class="hover:text-appleDark transition">서류 업로드 및 현황</button>
             </nav>
             <div class="flex items-center space-x-3">
-                <!-- 로그인 전 버튼 -->
                 <button type="button" id="nav-login-btn" onclick="switchView('login-view')" class="text-white bg-appleDark hover:bg-black transition font-semibold rounded-full px-3.5 py-1.5">
                     로그인 / 시작하기
                 </button>
-                <!-- 로그인 후(서류 심사 대시보드) 버튼 -->
                 <button type="button" id="nav-logout-btn" onclick="handleLogout()" class="hidden text-appleDark bg-white hover:bg-gray-100 transition font-semibold rounded-full px-3.5 py-1.5 border border-black/15">
                     로그아웃
                 </button>
@@ -120,7 +118,7 @@
                     <p class="text-xs text-appleText">아이디·비밀번호 또는 소셜 계정으로 사후 행정 대행을 시작하세요.</p>
                 </div>
 
-                <!-- 1. 일반 아이디 & 비밀번호 로그인 폼 (키보드 Tab / Enter 완벽 지원) -->
+                <!-- 1. 일반 아이디 & 비밀번호 로그인 폼 -->
                 <form onsubmit="handleDirectLogin(event)" class="space-y-3.5 mb-6" aria-label="아이디 및 비밀번호 로그인">
                     <div>
                         <label for="login-id" class="block text-xs font-bold text-appleDark mb-1.5">아이디 또는 이메일 <span class="text-red-600">*</span></label>
@@ -145,7 +143,7 @@
                     </button>
                 </form>
 
-                <!-- 폼 동의 체크박스 (일반 로그인 및 간편 로그인 공통 필수 동의) -->
+                <!-- 폼 동의 체크박스 -->
                 <fieldset class="border-t border-b border-gray-200 py-5 mb-6 space-y-3">
                     <legend class="sr-only">필수 약관 및 개인정보 수집 동의</legend>
                     <label class="flex items-start space-x-3 text-xs cursor-pointer">
@@ -195,16 +193,121 @@
             </div>
         </section>
 
-        <!-- [VIEW 3] 로그인 후 대시보드 ("무엇을 도와드릴까요?") -->
+        <!-- [VIEW 3] 로그인 직후 사망자(피상속인) 단독 입력 화면 -->
+        <section id="deceased-entry-view" class="view-section max-w-3xl mx-auto px-6 py-12">
+            <div class="bg-gradient-to-br from-[#0066CC]/[0.07] via-white to-white rounded-3xl p-8 md:p-10 shadow-sm border border-black/10 space-y-8">
+
+                <!-- 상단 진행 스텝 & 인증 배지 -->
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="entry-auth-badge" class="inline-block px-3 py-1 rounded-full bg-blue-50 text-[#0066CC] text-[11px] font-bold">인증 완료</span>
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-bold"><i class="fa-solid fa-shield-halved mr-1" aria-hidden="true"></i>종단간 암호화 세션</span>
+                        </div>
+                        <span class="text-[11px] font-semibold text-appleText">STEP 1 / 2 · 피상속인 대상 지정</span>
+                    </div>
+
+                    <!-- 2단계 스텝 바 -->
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="p-3 rounded-2xl bg-[#0066CC] text-white flex items-center space-x-3 shadow-sm">
+                            <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs font-extrabold shrink-0">1</span>
+                            <div>
+                                <p class="text-xs font-bold leading-tight">사망자 성명 · 고유번호 입력</p>
+                                <p class="text-[10px] text-blue-100 mt-0.5">현재 단계</p>
+                            </div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-appleGray border border-black/5 flex items-center space-x-3">
+                            <span class="w-6 h-6 rounded-full bg-white border border-black/10 text-appleText flex items-center justify-center text-xs font-bold shrink-0">2</span>
+                            <div>
+                                <p class="text-xs font-bold text-appleText leading-tight">서류 심사 및 일괄 대행</p>
+                                <p class="text-[10px] text-gray-400 mt-0.5">확인 후 이동</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-1">
+                        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-appleDark">
+                            상속을 진행할 사망자 정보를<br class="sm:hidden"> 입력해 주세요.
+                        </h2>
+                        <p class="text-xs md:text-sm text-appleText mt-1.5 leading-relaxed">
+                            가족 중 사후 행정 및 상속 대행 대상이 되는 분의 <strong class="text-appleDark">성명</strong>과 <strong class="text-appleDark">고유번호(주민등록번호 13자리)</strong>를 확인한 뒤 <strong class="text-[#0066CC]">확인</strong>을 눌러 주세요.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 사망자 성명 & 고유번호 입력 폼 -->
+                <form onsubmit="confirmDeceasedAndGoDashboard(event)" class="bg-white rounded-2xl p-6 md:p-7 border border-black/10 shadow-sm space-y-5" aria-label="사망자 성명 및 고유번호 입력">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="entry-deceased-name" class="block text-xs font-bold text-appleDark mb-2">
+                                <i class="fa-regular fa-user text-[#0066CC] mr-1.5" aria-hidden="true"></i>사망자 성명 <span class="text-red-600">*</span>
+                            </label>
+                            <input type="text" id="entry-deceased-name" name="entryDeceasedName" required placeholder="예: 홍길동" class="w-full px-4 py-3.5 rounded-xl border border-gray-300 text-sm bg-appleGray/40 focus:bg-white focus:border-[#0066CC] transition">
+                            <p class="text-[11px] text-appleText mt-1.5">사망진단서 및 기본증명서상의 성명과 동일하게 입력합니다.</p>
+                        </div>
+
+                        <div>
+                            <label for="entry-deceased-id" class="block text-xs font-bold text-appleDark mb-2">
+                                <i class="fa-regular fa-id-card text-[#0066CC] mr-1.5" aria-hidden="true"></i>사망자 고유번호 (13자리) <span class="text-red-600">*</span>
+                            </label>
+                            <input type="text" id="entry-deceased-id" name="entryDeceasedId" required maxlength="14" oninput="formatUniqueId(this)" placeholder="000000-0000000" class="w-full px-4 py-3.5 rounded-xl border border-gray-300 text-sm bg-appleGray/40 focus:bg-white focus:border-[#0066CC] tracking-wider transition">
+                            <p class="text-[11px] text-appleText mt-1.5">숫자만 입력해도 자동으로 하이픈(-)이 반영됩니다.</p>
+                        </div>
+                    </div>
+
+                    <!-- 하단 확인 & 뒤로가기 버튼 -->
+                    <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <button type="button" onclick="handleLogout()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-appleGray hover:bg-gray-200 text-appleDark font-semibold text-xs transition border border-black/10">
+                            ← 로그인 화면으로
+                        </button>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#0066CC] hover:bg-[#0055B3] text-white font-bold text-sm transition shadow-sm flex items-center justify-center space-x-2">
+                            <span>확인 · 서류 심사 화면으로 이동</span>
+                            <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- 하단 보완 안내 카드 2종 (밋밋함 방지 + 실무 신뢰도) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="bg-white/90 p-5 rounded-2xl border border-black/10 flex items-start space-x-3.5">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-sm shrink-0">
+                            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <p class="font-bold text-appleDark">최소 정보 수집 및 7일 내 영구 파기</p>
+                            <p class="text-appleText mt-1 leading-relaxed">
+                                고유번호는 기관 해지 신청서 작성 및 유족 자격 대조에만 암호화 활용되며, 절차 완료 후 7일 이내 복구 불가능하게 파기됩니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/90 p-5 rounded-2xl border border-black/10 flex items-start space-x-3.5">
+                        <span class="w-9 h-9 rounded-xl bg-blue-50 text-[#0066CC] flex items-center justify-center text-sm shrink-0">
+                            <i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+                        </span>
+                        <div>
+                            <p class="font-bold text-appleDark">다음 화면에서 이어지는 기능</p>
+                            <p class="text-appleText mt-1 leading-relaxed">
+                                확인을 누르면 4색 서류 심사 현황, OCR 검수, 기관 장바구니 수수료 계산, 전자 위임 대시보드로 바로 연결됩니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- [VIEW 4] 확인 후 기존 전체 대시보드 ("무엇을 도와드릴까요?") -->
         <section id="dashboard-view" class="view-section max-w-5xl mx-auto px-6 py-12">
 
             <!-- 1. 상단 인사 배너 + 자격 확인 + 임시저장/이어하기 + 4단계 전체 진행 바 -->
-            <div class="bg-white rounded-3xl p-8 shadow-sm border border-black/10 mb-6 space-y-6">
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-black/10 mb-8 space-y-6">
                 <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
                             <span id="login-provider-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0066CC] text-[11px] font-bold">간편 인증 완료</span>
                             <span class="inline-block px-2.5 py-0.5 rounded-full bg-appleGray text-appleText text-[11px] font-semibold">사건번호 #AL-2026-084</span>
+                            <span id="dashboard-deceased-id-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 text-[11px] font-semibold"><i class="fa-solid fa-id-card mr-1" aria-hidden="true"></i>고유번호 000000-0******</span>
                             <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-semibold"><i class="fa-solid fa-user-check mr-1" aria-hidden="true"></i>법정 상속인 자격 확인됨</span>
                         </div>
                         <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-appleDark mt-2">
@@ -215,14 +318,14 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2.5 shrink-0">
+                        <button type="button" onclick="switchView('deceased-entry-view')" class="px-3.5 py-3 rounded-2xl bg-appleGray hover:bg-gray-200 text-appleDark font-bold text-xs transition border border-black/10">
+                            <i class="fa-solid fa-pen mr-1" aria-hidden="true"></i>사망자 변경
+                        </button>
                         <button type="button" onclick="saveDraftState()" class="px-4 py-3 rounded-2xl bg-blue-50 hover:bg-blue-100 text-[#0066CC] font-bold text-xs transition border border-blue-200/80">
                             <i class="fa-regular fa-bookmark mr-1.5" aria-hidden="true"></i>임시저장 · 이어하기
                         </button>
                         <button type="button" onclick="openManualModal()" class="px-4 py-3 rounded-2xl bg-appleGray hover:bg-gray-200 text-appleDark font-bold text-xs transition border border-black/10">
                             <i class="fa-solid fa-book-open mr-1.5" aria-hidden="true"></i>상속 절차 메뉴얼
-                        </button>
-                        <button type="button" onclick="handleLogout()" class="px-3.5 py-3 rounded-2xl bg-white hover:bg-gray-50 text-appleText font-semibold text-xs transition border border-black/10">
-                            로그아웃
                         </button>
                     </div>
                 </div>
@@ -276,40 +379,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- 사망자(피상속인) 성명 및 고유번호 입력 카드 -->
-            <form onsubmit="applyDeceasedInfo(event)" class="bg-white rounded-3xl p-7 shadow-sm border border-black/10 mb-8 space-y-4" aria-label="사망자 피상속인 인적사항 입력">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-appleGray text-appleDark text-[11px] font-bold">STEP 0 · 피상속인(사망자) 대상자 지정</span>
-                        <h3 class="font-bold text-lg text-appleDark mt-1">상속 대상 사망자(피상속인) 정보 입력</h3>
-                        <p class="text-xs text-appleText mt-0.5">가족 중 상속 및 사후 행정을 진행할 사망자의 성명과 고유번호(주민등록번호)를 입력해 주세요.</p>
-                    </div>
-                    <span id="deceased-status-badge" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
-                        <i class="fa-solid fa-lock mr-1" aria-hidden="true"></i>암호화 보호 중
-                    </span>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-                    <div class="md:col-span-4">
-                        <label for="deceased-name-input" class="block text-xs font-bold text-appleDark mb-1.5">사망자(피상속인) 성명 <span class="text-red-600">*</span></label>
-                        <input type="text" id="deceased-name-input" name="deceasedName" required placeholder="예: 홍길동" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white focus:border-[#0066CC]">
-                    </div>
-                    <div class="md:col-span-5">
-                        <label for="deceased-id-input" class="block text-xs font-bold text-appleDark mb-1.5">사망자 고유번호 (주민등록번호 13자리) <span class="text-red-600">*</span></label>
-                        <input type="text" id="deceased-id-input" name="deceasedUniqueId" required maxlength="14" oninput="formatUniqueId(this)" placeholder="000000-0000000" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white tracking-wider focus:border-[#0066CC]">
-                    </div>
-                    <div class="md:col-span-3">
-                        <button type="submit" class="w-full py-3 px-5 rounded-xl bg-appleDark hover:bg-black text-white font-bold text-sm transition">
-                            사망자 정보 등록
-                        </button>
-                    </div>
-                </div>
-                <p class="text-[11px] text-appleText flex items-center">
-                    <i class="fa-solid fa-circle-info text-[#0066CC] mr-1.5" aria-hidden="true"></i>
-                    입력하신 고유번호는 금융·통신·관공서 해지 서류 생성 및 가족관계 대조 용도로만 암호화 사용되며, 처리 완료 후 7일 이내 영구 파기됩니다.
-                </p>
-            </form>
 
             <!-- 2. 본문 12컬럼 그리드 -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -681,7 +750,7 @@
                                     <span>휴대폰 문자(SMS)</span>
                                 </label>
                                 <label class="inline-flex items-center space-x-2 cursor-pointer">
-                                    <input type="checkbox" class="w-4 h-4 rounded border-gray-400 text-[#0066CC]">
+                                    <input type="checkbox" checked class="w-4 h-4 rounded border-gray-400 text-[#0066CC]">
                                     <span>이메일 (등기 영수증·완료 확인서 첨부)</span>
                                 </label>
                             </div>
@@ -918,22 +987,22 @@
             }
         }
 
-        function applyDeceasedInfo(e) {
+        function confirmDeceasedAndGoDashboard(e) {
             e.preventDefault();
-            const nameVal = document.getElementById('deceased-name-input').value.trim();
-            const idVal = document.getElementById('deceased-id-input').value.trim();
+            const nameVal = document.getElementById('entry-deceased-name').value.trim();
+            const idVal = document.getElementById('entry-deceased-id').value.trim();
 
             if (idVal.replace(/\D/g, '').length < 13) {
                 alert('사망자 고유번호 13자리를 정확히 입력해 주세요.');
-                document.getElementById('deceased-id-input').focus();
+                document.getElementById('entry-deceased-id').focus();
                 return;
             }
 
             const maskedId = idVal.slice(0, 8) + '******';
             document.getElementById('banner-deceased-name').textContent = nameVal;
             document.getElementById('ocr-deceased').value = nameVal;
-            document.getElementById('deceased-status-badge').innerHTML = '<i class="fa-solid fa-circle-check mr-1" aria-hidden="true"></i>' + nameVal + ' (' + maskedId + ') 등록됨';
-            alert('피상속인(사망자) ' + nameVal + ' 님의 인적사항과 암호화된 고유번호가 사건 정보에 반영되었습니다.');
+            document.getElementById('dashboard-deceased-id-badge').innerHTML = '<i class="fa-solid fa-id-card mr-1" aria-hidden="true"></i>고유번호 ' + maskedId;
+            switchView('dashboard-view');
         }
 
         function updateProgressUI() {
@@ -968,7 +1037,7 @@
                 section.classList.remove('active');
             });
             document.getElementById(viewId).classList.add('active');
-            if (viewId === 'dashboard-view') {
+            if (viewId === 'deceased-entry-view' || viewId === 'dashboard-view') {
                 updateHeaderAuthButtons(true);
             } else {
                 updateHeaderAuthButtons(false);
@@ -1004,13 +1073,15 @@
             if (!checkRequiredAgreements()) return;
             const userId = document.getElementById('login-id').value.trim();
             document.getElementById('login-provider-badge').textContent = userId + ' 계정 인증 완료';
-            switchView('dashboard-view');
+            document.getElementById('entry-auth-badge').textContent = userId + ' 계정 인증 완료';
+            switchView('deceased-entry-view');
         }
 
         function handleLoginSuccess(provider) {
             if (!checkRequiredAgreements()) return;
             document.getElementById('login-provider-badge').textContent = provider + ' 간편 인증 완료';
-            switchView('dashboard-view');
+            document.getElementById('entry-auth-badge').textContent = provider + ' 간편 인증 완료';
+            switchView('deceased-entry-view');
         }
 
         function openManualModal() {
