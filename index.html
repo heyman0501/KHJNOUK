@@ -105,36 +105,41 @@
             </div>
         </section>
 
-        <!-- [VIEW 2] 간편 로그인 화면 (카카오, 구글, 페이스북, 애플) -->
-        <section id="login-view" class="view-section max-w-md mx-auto px-6 py-20">
+        <!-- [VIEW 2] 로그인 화면 (아이디/비밀번호 폼 + 소셜 간편 로그인) -->
+        <section id="login-view" class="view-section max-w-md mx-auto px-6 py-16">
             <div class="bg-white rounded-3xl p-8 shadow-sm border border-black/10">
-                <div class="text-center mb-8">
+                <div class="text-center mb-7">
                     <h2 class="text-2xl font-extrabold tracking-tight mb-2">After-Life 로그인</h2>
-                    <p class="text-xs text-appleText">소셜 계정으로 본인 확인 후 사후 행정 대행을 시작하세요.</p>
+                    <p class="text-xs text-appleText">아이디·비밀번호 또는 소셜 계정으로 사후 행정 대행을 시작하세요.</p>
                 </div>
 
-                <!-- 소셜 로그인 버튼 (키보드 Tab 이동 및 Enter 실행 가능) -->
-                <div class="space-y-3 mb-8" role="region" aria-label="간편 로그인 수단 선택">
-                    <button type="button" onclick="handleLoginSuccess('카카오톡')" class="w-full py-3.5 px-4 rounded-xl bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-semibold text-sm flex items-center justify-center space-x-3 transition">
-                        <i class="fa-solid fa-comment text-base" aria-hidden="true"></i>
-                        <span>카카오톡 간편 로그인</span>
+                <!-- 1. 일반 아이디 & 비밀번호 로그인 폼 (키보드 Tab / Enter 완벽 지원) -->
+                <form onsubmit="handleDirectLogin(event)" class="space-y-3.5 mb-6" aria-label="아이디 및 비밀번호 로그인">
+                    <div>
+                        <label for="login-id" class="block text-xs font-bold text-appleDark mb-1.5">아이디 또는 이메일 <span class="text-red-600">*</span></label>
+                        <input type="text" id="login-id" name="loginId" required autocomplete="username" placeholder="example@afterlife.kr" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm bg-white focus:border-[#0066CC]">
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="login-pw" class="block text-xs font-bold text-appleDark">비밀번호 <span class="text-red-600">*</span></label>
+                            <button type="button" onclick="alert('가입 시 인증한 휴대폰 번호로 임시 비밀번호 재설정 링크를 안내합니다.')" class="text-[11px] font-semibold text-[#0066CC] hover:underline">
+                                아이디 · 비밀번호 찾기
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <input type="password" id="login-pw" name="loginPw" required autocomplete="current-password" placeholder="비밀번호 입력" class="w-full px-4 py-3 pr-11 rounded-xl border border-gray-300 text-sm bg-white focus:border-[#0066CC]">
+                            <button type="button" onclick="togglePasswordVisibility()" aria-label="비밀번호 표시 전환" class="absolute right-3 top-1/2 -translate-y-1/2 text-appleText hover:text-appleDark px-1.5 py-1">
+                                <i id="pw-toggle-icon" class="fa-regular fa-eye text-sm" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-[#0066CC] hover:bg-[#0055B3] text-white font-semibold text-sm transition shadow-sm">
+                        아이디로 로그인
                     </button>
-                    <button type="button" onclick="handleLoginSuccess('구글')" class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-gray-50 text-appleDark font-semibold text-sm flex items-center justify-center space-x-3 border border-gray-300 transition">
-                        <i class="fa-brands fa-google text-red-600 text-base" aria-hidden="true"></i>
-                        <span>구글 로그인</span>
-                    </button>
-                    <button type="button" onclick="handleLoginSuccess('페이스북')" class="w-full py-3.5 px-4 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] text-white font-semibold text-sm flex items-center justify-center space-x-3 transition">
-                        <i class="fa-brands fa-facebook text-base" aria-hidden="true"></i>
-                        <span>페이스북 로그인</span>
-                    </button>
-                    <button type="button" onclick="handleLoginSuccess('Apple')" class="w-full py-3.5 px-4 rounded-xl bg-black hover:bg-neutral-900 text-white font-semibold text-sm flex items-center justify-center space-x-3 transition">
-                        <i class="fa-brands fa-apple text-base" aria-hidden="true"></i>
-                        <span>애플 로그인</span>
-                    </button>
-                </div>
+                </form>
 
-                <!-- 폼 동의 체크박스 (키보드 Spacebar 체크 가능) -->
-                <fieldset class="border-t border-gray-200 pt-6 space-y-3">
+                <!-- 폼 동의 체크박스 (일반 로그인 및 간편 로그인 공통 필수 동의) -->
+                <fieldset class="border-t border-b border-gray-200 py-5 mb-6 space-y-3">
                     <legend class="sr-only">필수 약관 및 개인정보 수집 동의</legend>
                     <label class="flex items-start space-x-3 text-xs cursor-pointer">
                         <input type="checkbox" id="terms-chk" class="mt-0.5 w-4 h-4 rounded border-gray-400 text-[#0066CC]" required>
@@ -151,6 +156,31 @@
                         </span>
                     </label>
                 </fieldset>
+
+                <!-- 구분선 -->
+                <div class="relative flex items-center justify-center mb-5">
+                    <span class="bg-white px-3 text-[11px] font-semibold text-appleText">또는 간편 로그인으로 1초 시작</span>
+                </div>
+
+                <!-- 2. 소셜 간편 로그인 버튼 -->
+                <div class="space-y-2.5" role="region" aria-label="간편 로그인 수단 선택">
+                    <button type="button" onclick="handleLoginSuccess('카카오톡')" class="w-full py-3 px-4 rounded-xl bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-semibold text-xs flex items-center justify-center space-x-2.5 transition">
+                        <i class="fa-solid fa-comment text-sm" aria-hidden="true"></i>
+                        <span>카카오톡 간편 로그인</span>
+                    </button>
+                    <button type="button" onclick="handleLoginSuccess('구글')" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-gray-50 text-appleDark font-semibold text-xs flex items-center justify-center space-x-2.5 border border-gray-300 transition">
+                        <i class="fa-brands fa-google text-red-600 text-sm" aria-hidden="true"></i>
+                        <span>구글 로그인</span>
+                    </button>
+                    <button type="button" onclick="handleLoginSuccess('페이스북')" class="w-full py-3 px-4 rounded-xl bg-[#1877F2] hover:bg-[#166FE5] text-white font-semibold text-xs flex items-center justify-center space-x-2.5 transition">
+                        <i class="fa-brands fa-facebook text-sm" aria-hidden="true"></i>
+                        <span>페이스북 로그인</span>
+                    </button>
+                    <button type="button" onclick="handleLoginSuccess('Apple')" class="w-full py-3 px-4 rounded-xl bg-black hover:bg-neutral-900 text-white font-semibold text-xs flex items-center justify-center space-x-2.5 transition">
+                        <i class="fa-brands fa-apple text-sm" aria-hidden="true"></i>
+                        <span>애플 로그인</span>
+                    </button>
+                </div>
 
                 <button type="button" onclick="switchView('landing-view')" class="w-full mt-6 text-center text-xs text-appleText hover:text-appleDark transition py-2">
                     ← 첫 화면으로 돌아가기
@@ -243,7 +273,7 @@
             <!-- 2. 본문 12컬럼 그리드 -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
 
-                <!-- 좌측 사이드 컬럼 (4칸): 법적 기한, 채무 조회 경고, 공동상속인·비협조 예외, 대행 범위·전문가 연계, 보안·파기 -->
+                <!-- 좌측 사이드 컬럼 (4칸) -->
                 <div class="lg:col-span-4 space-y-5">
 
                     <!-- 상속 절차 핵심 기한 -->
@@ -838,16 +868,39 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function handleLoginSuccess(provider) {
+        function togglePasswordVisibility() {
+            const pwInput = document.getElementById('login-pw');
+            const icon = document.getElementById('pw-toggle-icon');
+            if (pwInput.type === 'password') {
+                pwInput.type = 'text';
+                icon.className = 'fa-regular fa-eye-slash text-sm';
+            } else {
+                pwInput.type = 'password';
+                icon.className = 'fa-regular fa-eye text-sm';
+            }
+        }
+
+        function checkRequiredAgreements() {
             const termsChecked = document.getElementById('terms-chk').checked;
             const privacyChecked = document.getElementById('privacy-chk').checked;
-
             if (!termsChecked || !privacyChecked) {
                 alert('필수 약관 및 최소 필수 정보 수집에 체크해 주세요.');
                 document.getElementById('terms-chk').focus();
-                return;
+                return false;
             }
+            return true;
+        }
 
+        function handleDirectLogin(e) {
+            e.preventDefault();
+            if (!checkRequiredAgreements()) return;
+            const userId = document.getElementById('login-id').value.trim();
+            document.getElementById('login-provider-badge').textContent = userId + ' 계정 인증 완료';
+            switchView('dashboard-view');
+        }
+
+        function handleLoginSuccess(provider) {
+            if (!checkRequiredAgreements()) return;
             document.getElementById('login-provider-badge').textContent = provider + ' 간편 인증 완료';
             switchView('dashboard-view');
         }
