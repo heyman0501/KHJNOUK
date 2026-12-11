@@ -52,7 +52,7 @@
             <a href="#top" onclick="handleLogoClick(); return false;" class="font-bold text-sm tracking-tight text-appleDark flex items-center space-x-2 rounded px-1 py-0.5">
                 <span class="w-5 h-5 rounded-full bg-appleDark text-white flex items-center justify-center text-[10px] font-extrabold" aria-hidden="true">A</span>
                 <span>After-Life</span>
-                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-black/5 text-appleText">v2.3</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-black/5 text-appleText">v2.4</span>
             </a>
             <nav class="hidden md:flex items-center space-x-8 text-appleText" aria-label="메인 네비게이션">
                 <button type="button" onclick="handleLogout()" class="hover:text-appleDark transition">서비스 개요</button>
@@ -267,7 +267,7 @@
                     </div>
                 </form>
 
-                <!-- 하단 보완 안내 카드 2종 (밋밋함 방지 + 실무 신뢰도) -->
+                <!-- 하단 보완 안내 카드 2종 -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                     <div class="bg-white/90 p-5 rounded-2xl border border-black/10 flex items-start space-x-3.5">
                         <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-sm shrink-0">
@@ -824,6 +824,96 @@
             </div>
         </section>
 
+        <!-- [VIEW 5] 일괄 대행 신청 접수 완료 화면 -->
+        <section id="completion-view" class="view-section max-w-3xl mx-auto px-6 py-14">
+            <div class="bg-gradient-to-br from-emerald-50/70 via-white to-white rounded-3xl p-8 md:p-10 shadow-sm border border-black/10 space-y-8">
+
+                <!-- 상단 완료 헤더 -->
+                <div class="text-center space-y-3">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl mx-auto shadow-sm">
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                    </div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-bold">
+                        전자 위임 동의 및 일괄 대행 접수 완료
+                    </span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-appleDark">
+                        <span id="done-heir-name">신청자</span> 님의 신청이 안전하게 접수되었습니다.
+                    </h2>
+                    <p class="text-xs md:text-sm text-appleText max-w-xl mx-auto leading-relaxed">
+                        고(故) <strong id="done-deceased-name" class="text-appleDark">홍길동</strong> 님 관련 <strong id="done-org-count" class="text-[#0066CC]">5개 기관</strong> 일괄 대행 건이 등록되었습니다. 서류 검증 완료 즉시 우체국 e-그린우편으로 발송되며 등기 추적 번호가 발급됩니다.
+                    </p>
+                </div>
+
+                <!-- 1. 접수 번호 및 신청 요약 카드 -->
+                <div class="bg-white rounded-2xl p-6 border border-black/10 space-y-4 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                        <span class="font-bold text-appleDark">접수 요약 정보</span>
+                        <span id="done-receipt-no" class="px-3 py-1 rounded-full bg-appleGray font-mono font-bold text-appleDark">#AL-REQ-2026-9482</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-3.5 rounded-xl bg-appleGray/70">
+                            <p class="text-[11px] text-appleText">대표 상속인 · 연락처</p>
+                            <p id="done-heir-summary" class="font-bold text-appleDark mt-1">홍길동 · 010-0000-0000</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-appleGray/70">
+                            <p class="text-[11px] text-appleText">피상속인(사망자) · 대상 기관</p>
+                            <p id="done-target-summary" class="font-bold text-appleDark mt-1">고(故) 홍길동 님 · 5개 기관</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-appleGray/70">
+                            <p class="text-[11px] text-appleText">환급금·잔액 수령 계좌 (본인 명의)</p>
+                            <p id="done-account-summary" class="font-bold text-appleDark mt-1">KB국민은행 · 미입력(추후 등록 가능)</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-appleGray/70">
+                            <p class="text-[11px] text-appleText">예상 일괄 대행 수수료</p>
+                            <p id="done-fee-summary" class="font-bold text-[#0066CC] text-sm mt-1">29,900원 (우체국 등기 발송료 포함)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. 앞으로의 진행 타임라인 -->
+                <div class="bg-white rounded-2xl p-6 border border-black/10 space-y-4 text-xs">
+                    <h3 class="font-bold text-sm text-appleDark">앞으로의 진행 순서</h3>
+                    <ol class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <li class="p-4 rounded-2xl bg-appleGray/80 space-y-1">
+                            <p class="font-bold text-[#0066CC]">STEP 1 · 서류 최종 검토 및 OCR 대조</p>
+                            <p class="text-appleText leading-relaxed">제출하신 서류와 검수된 인적사항을 기준으로 각 기관 해지 양식을 자동 생성합니다.</p>
+                        </li>
+                        <li class="p-4 rounded-2xl bg-appleGray/80 space-y-1">
+                            <p class="font-bold text-appleDark">STEP 2 · 우체국 e-그린우편 발송 및 등기 추적</p>
+                            <p class="text-appleText leading-relaxed">내용증명·등기 발송 후 등기 추적 번호가 발급되며, 상태 변경 시 알림 채널로 안내합니다.</p>
+                        </li>
+                        <li class="p-4 rounded-2xl bg-appleGray/80 space-y-1">
+                            <p class="font-bold text-appleDark">STEP 3 · 기관별 해지·정산 처리 (통상 3~10영업일)</p>
+                            <p class="text-appleText leading-relaxed">기관 처리 완료 후 환급금·잔액이 지정하신 상속인 본인 계좌로 직접 입금됩니다.</p>
+                        </li>
+                        <li class="p-4 rounded-2xl bg-appleGray/80 space-y-1">
+                            <p class="font-bold text-appleDark">STEP 4 · 완료 확인서 발급 및 7일 내 영구 파기</p>
+                            <p class="text-appleText leading-relaxed">정산 증빙용 완료 내역을 확인하실 수 있으며, 민감 서류는 완료 후 7일 이내 영구 파기됩니다.</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- 3. 환불 기준 및 파기 정책 재안내 -->
+                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-950 leading-relaxed">
+                    <strong>안내:</strong> 우체국 등기 발송 및 기관 접수 착수 전 취소 시 대행 수수료 <strong>100% 전액 환불</strong>이 가능합니다. 모든 서류와 개인정보는 대행 완료일로부터 <strong>7일 이내 복구 불가능한 방식으로 영구 파기</strong>됩니다.
+                </div>
+
+                <!-- 4. 다음 행동 버튼 -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <button type="button" onclick="switchView('dashboard-view')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#0066CC] hover:bg-[#0055B3] text-white font-bold text-xs transition shadow-sm">
+                        진행 현황 대시보드로 돌아가기
+                    </button>
+                    <button type="button" onclick="openManualModal()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white hover:bg-gray-50 text-appleDark font-bold text-xs transition border border-black/15">
+                        상속 절차 메뉴얼 보기
+                    </button>
+                    <button type="button" onclick="switchView('deceased-entry-view')" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-appleGray hover:bg-gray-200 text-appleDark font-semibold text-xs transition border border-black/10">
+                        다른 사망자 정보 입력
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
     <!-- [MODAL 1] 상속 절차 메뉴얼 상세 모달 -->
@@ -1037,7 +1127,7 @@
                 section.classList.remove('active');
             });
             document.getElementById(viewId).classList.add('active');
-            if (viewId === 'deceased-entry-view' || viewId === 'dashboard-view') {
+            if (viewId === 'deceased-entry-view' || viewId === 'dashboard-view' || viewId === 'completion-view') {
                 updateHeaderAuthButtons(true);
             } else {
                 updateHeaderAuthButtons(false);
@@ -1134,10 +1224,27 @@
 
         function submitClaimForm(e) {
             e.preventDefault();
-            const name = document.getElementById('heir-name').value;
-            const deceasedName = document.getElementById('banner-deceased-name').textContent;
-            const count = document.getElementById('basket-count').textContent;
-            alert(name + ' 님의 전자 위임 동의 및 고(故) ' + deceasedName + ' 님 관련 ' + count + ' 일괄 대행 신청이 접수되었습니다. 서류 검증 완료 즉시 우체국 e-그린우편으로 발송되며 등기 추적 번호가 발급됩니다.');
+            const heirName = document.getElementById('heir-name').value.trim();
+            const heirPhone = document.getElementById('heir-phone').value.trim();
+            const refundBank = document.getElementById('refund-bank').value;
+            const refundAccount = document.getElementById('refund-account').value.trim();
+            const deceasedName = document.getElementById('banner-deceased-name').textContent.trim();
+            const orgCount = document.getElementById('basket-count').textContent.trim();
+            const feeText = document.getElementById('basket-fee').textContent.trim();
+
+            const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('done-receipt-no').textContent = '#AL-REQ-2026-' + randomSuffix;
+            document.getElementById('done-heir-name').textContent = heirName;
+            document.getElementById('done-deceased-name').textContent = deceasedName;
+            document.getElementById('done-org-count').textContent = orgCount;
+            document.getElementById('done-heir-summary').textContent = heirName + ' · ' + heirPhone;
+            document.getElementById('done-target-summary').textContent = '고(故) ' + deceasedName + ' 님 · ' + orgCount;
+            document.getElementById('done-account-summary').textContent = refundAccount
+                ? (refundBank + ' · ' + refundAccount)
+                : (refundBank + ' · 계좌번호 추후 등록');
+            document.getElementById('done-fee-summary').textContent = feeText + '원 (우체국 등기 발송료 포함)';
+
+            switchView('completion-view');
         }
 
         const policyContents = {
