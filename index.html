@@ -790,11 +790,7 @@
         }
 
         function handleLogoClick() {
-            if (isLoggedIn) {
-                switchView('dashboard-view');
-            } else {
-                switchView('landing-view');
-            }
+            switchView('landing-view');
         }
 
         function goToDashboardOrLogin() {
