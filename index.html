@@ -14,13 +14,13 @@
                 extend: {
                     fontFamily: { sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'] },
                     colors: {
-                        gdCanvas: '#FFFFFF',
-                        gdSurface: '#F5F5F7',
-                        gdInk: '#1D1D1F',
-                        gdMuted: '#515154',
-                        gdHairline: '#D2D2D7',
-                        gdAction: '#0066CC',
-                        gdFocus: '#0071E3'
+                        appleCanvas: '#FFFFFF',
+                        appleSurface: '#F5F5F7',
+                        appleInk: '#1D1D1F',
+                        appleMuted: '#515154',
+                        appleHairline: '#D2D2D7',
+                        appleBlue: '#0066CC',
+                        appleBlueHover: '#0071E3'
                     }
                 }
             }
@@ -37,64 +37,64 @@
         .view-section { display: none; }
         .view-section.active {
             display: block;
-            animation: gdFade 0.3s ease forwards;
+            animation: appleFade 0.3s ease forwards;
         }
-        @keyframes gdFade {
+        @keyframes appleFade {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .gd-card {
+        .apple-panel {
             background-color: #FFFFFF;
-            border: 1.5px solid #D2D2D7;
+            border: 1px solid #D2D2D7;
             border-radius: 20px;
         }
-        .gd-subcard {
+        .apple-tile {
             background-color: #F5F5F7;
             border-radius: 16px;
         }
-        .gd-pill-primary {
+        .apple-btn-primary {
             background-color: #0066CC;
             color: #FFFFFF;
-            border-radius: 9999px;
+            border-radius: 980px;
             transition: background-color 0.2s ease, transform 0.12s ease;
         }
-        .gd-pill-primary:hover { background-color: #0071E3; }
-        .gd-pill-primary:active { transform: scale(0.98); }
-        .gd-pill-secondary {
+        .apple-btn-primary:hover { background-color: #0071E3; }
+        .apple-btn-primary:active { transform: scale(0.98); }
+        .apple-btn-outline {
             background-color: #FFFFFF;
             color: #0066CC;
-            border: 1.5px solid #0066CC;
-            border-radius: 9999px;
+            border: 1px solid #0066CC;
+            border-radius: 980px;
             transition: background-color 0.2s ease, transform 0.12s ease;
         }
-        .gd-pill-secondary:hover { background-color: rgba(0, 102, 204, 0.06); }
-        .gd-pill-secondary:active { transform: scale(0.98); }
+        .apple-btn-outline:hover { background-color: rgba(0, 102, 204, 0.06); }
+        .apple-btn-outline:active { transform: scale(0.98); }
         :focus-visible {
-            outline: 3px solid #0071E3;
+            outline: 2.5px solid #0071E3;
             outline-offset: 2px;
         }
     </style>
 </head>
-<body class="bg-gdCanvas text-gdInk antialiased selection:bg-gdAction selection:text-white">
+<body class="bg-appleCanvas text-appleInk antialiased selection:bg-appleBlue selection:text-white">
 
     <!-- 1. 상단 네비게이션 바 -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gdHairline" role="banner">
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-appleHairline" role="banner">
         <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between text-sm font-medium">
-            <a href="#top" onclick="handleLogoClick(); return false;" class="font-bold text-base tracking-tight text-gdInk flex items-center space-x-2 rounded px-1 py-0.5">
-                <span class="w-6 h-6 rounded-full bg-gdInk text-white flex items-center justify-center text-xs font-bold" aria-hidden="true">A</span>
+            <a href="#top" onclick="handleLogoClick(); return false;" class="font-bold text-base tracking-tight text-appleInk flex items-center space-x-2 rounded px-1 py-0.5">
+                <span class="w-6 h-6 rounded-full bg-appleInk text-white flex items-center justify-center text-xs font-bold" aria-hidden="true">A</span>
                 <span>After-Life</span>
-                <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-gdSurface text-gdMuted">v3.1</span>
+                <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-appleSurface text-appleMuted">v3.2</span>
             </a>
-            <nav class="hidden md:flex items-center space-x-8 text-gdMuted" aria-label="메인 네비게이션">
-                <button type="button" onclick="handleLogout()" class="hover:text-gdInk transition">서비스 개요</button>
-                <button type="button" onclick="openManualModal()" class="hover:text-gdInk transition font-semibold text-gdInk">상속 절차 메뉴얼</button>
-                <button type="button" onclick="goToDashboardOrLogin()" class="hover:text-gdInk transition">서류 및 기관 선택</button>
+            <nav class="hidden md:flex items-center space-x-8 text-appleMuted" aria-label="메인 네비게이션">
+                <button type="button" onclick="handleLogout()" class="hover:text-appleInk transition">서비스 개요</button>
+                <button type="button" onclick="openManualModal()" class="hover:text-appleInk transition font-semibold text-appleInk">상속 절차 메뉴얼</button>
+                <button type="button" onclick="goToDashboardOrLogin()" class="hover:text-appleInk transition">서류 및 기관 선택</button>
             </nav>
             <div class="flex items-center space-x-3">
-                <button type="button" id="nav-login-btn" onclick="switchView('login-view')" class="gd-pill-primary text-xs sm:text-sm font-semibold px-4 py-2">
+                <button type="button" id="nav-login-btn" onclick="switchView('login-view')" class="apple-btn-primary text-xs sm:text-sm font-semibold px-4 py-2">
                     로그인 / 시작하기
                 </button>
-                <button type="button" id="nav-logout-btn" onclick="handleLogout()" class="hidden text-gdInk bg-gdSurface hover:bg-gray-200/70 transition font-semibold rounded-full px-4 py-2 border border-gdHairline text-xs sm:text-sm">
+                <button type="button" id="nav-logout-btn" onclick="handleLogout()" class="hidden text-appleInk bg-appleSurface hover:bg-gray-200/70 transition font-semibold rounded-full px-4 py-2 border border-appleHairline text-xs sm:text-sm">
                     로그아웃
                 </button>
             </div>
@@ -106,114 +106,114 @@
 
         <!-- [VIEW 1] 첫 화면 (랜딩 페이지) -->
         <section id="landing-view" class="view-section active max-w-4xl mx-auto px-6 pt-20 pb-24 text-center">
-            <p class="text-sm font-semibold text-gdMuted mb-4">
+            <p class="text-sm font-medium text-appleMuted mb-3">
                 After-Life · 사후 행정 원스톱 플랫폼
             </p>
-            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-gdInk leading-[1.18] mb-6">
-                슬픔 뒤의 복잡한 행정,<br>차분하게 정돈하다.
+            <h1 class="text-4xl md:text-6xl font-semibold tracking-tight text-appleInk leading-[1.12] mb-6">
+                슬픔 뒤의 복잡한 행정,<br>가장 정제된 방식으로.
             </h1>
-            <p class="text-base md:text-lg text-gdMuted max-w-2xl mx-auto leading-relaxed mb-10">
-                여러 기관을 직접 방문해야 했던 사후 행정과 상속 절차를 한 화면씩 순서대로 안내합니다. 꼭 필요한 최소 정보만 수집합니다.
+            <p class="text-base md:text-lg text-appleMuted max-w-2xl mx-auto leading-relaxed mb-10">
+                여러 기관을 오가야 했던 사후 행정과 상속 절차를 한 화면씩 차분하게 안내합니다. 법적 근거에 따라 꼭 필요한 최소 정보만 수집합니다.
             </p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <button type="button" onclick="switchView('login-view')" class="w-full sm:w-auto px-8 py-4 gd-pill-primary font-bold text-base">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <button type="button" onclick="switchView('login-view')" class="w-full sm:w-auto px-8 py-3.5 apple-btn-primary font-semibold text-base">
                     시작하기
                 </button>
-                <button type="button" onclick="openManualModal()" class="w-full sm:w-auto px-8 py-4 gd-pill-secondary font-bold text-base">
-                    상속 메뉴얼 보기
+                <button type="button" onclick="openManualModal()" class="w-full sm:w-auto px-8 py-3.5 apple-btn-outline font-semibold text-base">
+                    상속 메뉴얼 보기 &rsaquo;
                 </button>
             </div>
 
-            <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 text-left border-t border-gdHairline pt-12">
-                <div class="gd-card p-6">
-                    <h2 class="font-bold text-base text-gdInk mb-2">최소 정보 수집</h2>
-                    <p class="text-sm text-gdMuted leading-relaxed">상속 대행에 필요한 정보만 수집하며, 처리 완료 후 7일 이내 영구 파기합니다.</p>
+            <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 text-left border-t border-appleHairline pt-12">
+                <div class="apple-tile p-6">
+                    <h2 class="font-semibold text-base text-appleInk mb-2">최소 정보 수집</h2>
+                    <p class="text-sm text-appleMuted leading-relaxed">상속 대행에 필요한 정보만 수집하며, 처리 완료 후 7일 이내 영구 파기합니다.</p>
                 </div>
-                <div class="gd-card p-6">
-                    <h2 class="font-bold text-base text-gdInk mb-2">실시간 서류 상태</h2>
-                    <p class="text-sm text-gdMuted leading-relaxed">서류 심사 상태를 초록·노랑·빨강·회색 표시등으로 알기 쉽게 보여줍니다.</p>
+                <div class="apple-tile p-6">
+                    <h2 class="font-semibold text-base text-appleInk mb-2">실시간 서류 상태</h2>
+                    <p class="text-sm text-appleMuted leading-relaxed">서류 심사 상태를 초록·노랑·빨강·회색 표시등으로 알기 쉽게 보여줍니다.</p>
                 </div>
-                <div class="gd-card p-6">
-                    <h2 class="font-bold text-base text-gdInk mb-2">투명한 환불 기준</h2>
-                    <p class="text-sm text-gdMuted leading-relaxed">우체국 등기 발송 전 취소 시 대행 수수료 100% 전액 환불이 적용됩니다.</p>
+                <div class="apple-tile p-6">
+                    <h2 class="font-semibold text-base text-appleInk mb-2">투명한 환불 기준</h2>
+                    <p class="text-sm text-appleMuted leading-relaxed">우체국 등기 발송 전 취소 시 대행 수수료 100% 전액 환불이 적용됩니다.</p>
                 </div>
             </div>
         </section>
 
         <!-- [VIEW 2] 로그인 화면 -->
         <section id="login-view" class="view-section max-w-md mx-auto px-6 py-14">
-            <div class="gd-card p-8">
+            <div class="apple-panel p-8">
                 <div class="text-center mb-7">
-                    <h2 class="text-2xl font-bold tracking-tight text-gdInk mb-2">After-Life 로그인</h2>
-                    <p class="text-sm text-gdMuted">아이디·비밀번호 또는 간편 로그인으로 시작하세요.</p>
+                    <h2 class="text-2xl font-semibold tracking-tight text-appleInk mb-2">After-Life 로그인</h2>
+                    <p class="text-sm text-appleMuted">아이디·비밀번호 또는 간편 로그인으로 시작하세요.</p>
                 </div>
 
                 <form onsubmit="handleDirectLogin(event)" class="space-y-4 mb-6" aria-label="아이디 및 비밀번호 로그인">
                     <div>
-                        <label for="login-id" class="block text-sm font-bold text-gdInk mb-1.5">아이디 또는 이메일 <span class="text-red-600">*</span></label>
-                        <input type="text" id="login-id" name="loginId" required autocomplete="username" placeholder="example@afterlife.kr" class="w-full px-4 py-3.5 rounded-xl border border-gdHairline text-base bg-white focus:border-gdFocus">
+                        <label for="login-id" class="block text-sm font-semibold text-appleInk mb-1.5">아이디 또는 이메일 <span class="text-red-600">*</span></label>
+                        <input type="text" id="login-id" name="loginId" required autocomplete="username" placeholder="example@afterlife.kr" class="w-full px-4 py-3.5 rounded-xl border border-appleHairline text-base bg-white focus:border-appleBlueHover">
                     </div>
                     <div>
                         <div class="flex items-center justify-between mb-1.5">
-                            <label for="login-pw" class="block text-sm font-bold text-gdInk">비밀번호 <span class="text-red-600">*</span></label>
-                            <button type="button" onclick="alert('가입 시 인증한 휴대폰 번호로 임시 비밀번호 재설정 링크를 안내합니다.')" class="text-xs font-semibold text-gdAction hover:underline">
+                            <label for="login-pw" class="block text-sm font-semibold text-appleInk">비밀번호 <span class="text-red-600">*</span></label>
+                            <button type="button" onclick="alert('가입 시 인증한 휴대폰 번호로 임시 비밀번호 재설정 링크를 안내합니다.')" class="text-xs font-semibold text-appleBlue hover:underline">
                                 아이디 · 비밀번호 찾기
                             </button>
                         </div>
                         <div class="relative">
-                            <input type="password" id="login-pw" name="loginPw" required autocomplete="current-password" placeholder="비밀번호 입력" class="w-full px-4 py-3.5 pr-11 rounded-xl border border-gdHairline text-base bg-white focus:border-gdFocus">
-                            <button type="button" onclick="togglePasswordVisibility()" aria-label="비밀번호 표시 전환" class="absolute right-3 top-1/2 -translate-y-1/2 text-gdMuted hover:text-gdInk px-1.5 py-1">
+                            <input type="password" id="login-pw" name="loginPw" required autocomplete="current-password" placeholder="비밀번호 입력" class="w-full px-4 py-3.5 pr-11 rounded-xl border border-appleHairline text-base bg-white focus:border-appleBlueHover">
+                            <button type="button" onclick="togglePasswordVisibility()" aria-label="비밀번호 표시 전환" class="absolute right-3 top-1/2 -translate-y-1/2 text-appleMuted hover:text-appleInk px-1.5 py-1">
                                 <i id="pw-toggle-icon" class="fa-regular fa-eye text-base" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
-                    <button type="submit" class="w-full py-3.5 px-4 gd-pill-primary font-bold text-base">
+                    <button type="submit" class="w-full py-3.5 px-4 apple-btn-primary font-semibold text-base">
                         아이디로 로그인
                     </button>
                 </form>
 
-                <fieldset class="border-t border-b border-gdHairline py-5 mb-6 space-y-3">
+                <fieldset class="border-t border-b border-appleHairline py-5 mb-6 space-y-3">
                     <legend class="sr-only">필수 약관 및 개인정보 수집 동의</legend>
                     <label class="flex items-start space-x-3 text-sm cursor-pointer">
-                        <input type="checkbox" id="terms-chk" class="mt-1 w-4 h-4 rounded border-gray-400 text-gdAction" required>
-                        <span class="text-gdMuted">
-                            <strong class="text-gdInk font-bold">[필수]</strong>
-                            <button type="button" onclick="openPolicyModal('terms')" class="underline hover:text-gdInk">이용약관</button> 및
-                            <button type="button" onclick="openPolicyModal('privacy')" class="underline hover:text-gdInk">개인정보처리방침</button>에 동의합니다.
+                        <input type="checkbox" id="terms-chk" class="mt-1 w-4 h-4 rounded border-gray-400 text-appleBlue" required>
+                        <span class="text-appleMuted">
+                            <strong class="text-appleInk font-semibold">[필수]</strong>
+                            <button type="button" onclick="openPolicyModal('terms')" class="underline hover:text-appleInk">이용약관</button> 및
+                            <button type="button" onclick="openPolicyModal('privacy')" class="underline hover:text-appleInk">개인정보처리방침</button>에 동의합니다.
                         </span>
                     </label>
                     <label class="flex items-start space-x-3 text-sm cursor-pointer">
-                        <input type="checkbox" id="privacy-chk" class="mt-1 w-4 h-4 rounded border-gray-400 text-gdAction" required>
-                        <span class="text-gdMuted">
-                            <strong class="text-gdInk font-bold">[필수]</strong> 상속 및 사후 행정 대리를 위한 최소 필수 정보 수집에 동의합니다.
+                        <input type="checkbox" id="privacy-chk" class="mt-1 w-4 h-4 rounded border-gray-400 text-appleBlue" required>
+                        <span class="text-appleMuted">
+                            <strong class="text-appleInk font-semibold">[필수]</strong> 상속 및 사후 행정 대리를 위한 최소 필수 정보 수집에 동의합니다.
                         </span>
                     </label>
                 </fieldset>
 
                 <div class="relative flex items-center justify-center mb-5">
-                    <span class="bg-white px-3 text-xs font-semibold text-gdMuted">또는 간편 로그인</span>
+                    <span class="bg-white px-3 text-xs font-medium text-appleMuted">또는 간편 로그인</span>
                 </div>
 
                 <div class="space-y-2.5" role="region" aria-label="간편 로그인 수단 선택">
-                    <button type="button" onclick="handleLoginSuccess('카카오톡')" class="w-full py-3.5 px-4 rounded-xl bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-bold text-sm flex items-center justify-center space-x-2.5 transition">
+                    <button type="button" onclick="handleLoginSuccess('카카오톡')" class="w-full py-3.5 px-4 rounded-xl bg-[#FEE500] hover:bg-[#FDD835] text-[#191919] font-semibold text-sm flex items-center justify-center space-x-2.5 transition">
                         <i class="fa-solid fa-comment text-base" aria-hidden="true"></i>
                         <span>카카오톡으로 계속하기</span>
                     </button>
-                    <button type="button" onclick="handleLoginSuccess('구글')" class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-gdSurface text-gdInk font-bold text-sm flex items-center justify-center space-x-2.5 border border-gdHairline transition">
+                    <button type="button" onclick="handleLoginSuccess('구글')" class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-appleSurface text-appleInk font-semibold text-sm flex items-center justify-center space-x-2.5 border border-appleHairline transition">
                         <i class="fa-brands fa-google text-red-600 text-base" aria-hidden="true"></i>
                         <span>Google로 계속하기</span>
                     </button>
-                    <button type="button" onclick="handleLoginSuccess('페이스북')" class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-gdSurface text-gdInk font-bold text-sm flex items-center justify-center space-x-2.5 border border-gdHairline transition">
+                    <button type="button" onclick="handleLoginSuccess('페이스북')" class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-appleSurface text-appleInk font-semibold text-sm flex items-center justify-center space-x-2.5 border border-appleHairline transition">
                         <i class="fa-brands fa-facebook text-[#1877F2] text-base" aria-hidden="true"></i>
                         <span>Facebook으로 계속하기</span>
                     </button>
-                    <button type="button" onclick="handleLoginSuccess('Apple')" class="w-full py-3.5 px-4 rounded-xl bg-gdInk hover:bg-black text-white font-bold text-sm flex items-center justify-center space-x-2.5 transition">
+                    <button type="button" onclick="handleLoginSuccess('Apple')" class="w-full py-3.5 px-4 rounded-xl bg-appleInk hover:bg-black text-white font-semibold text-sm flex items-center justify-center space-x-2.5 transition">
                         <i class="fa-brands fa-apple text-base" aria-hidden="true"></i>
                         <span>Apple로 계속하기</span>
                     </button>
                 </div>
 
-                <button type="button" onclick="switchView('landing-view')" class="w-full mt-6 text-center text-sm text-gdMuted hover:text-gdInk transition py-2">
+                <button type="button" onclick="switchView('landing-view')" class="w-full mt-6 text-center text-sm text-appleMuted hover:text-appleInk transition py-2">
                     ← 첫 화면으로 돌아가기
                 </button>
             </div>
@@ -221,144 +221,142 @@
 
         <!-- [VIEW 3] 로그인 직후 사망자(피상속인) 단독 입력 화면 -->
         <section id="deceased-entry-view" class="view-section max-w-3xl mx-auto px-6 py-12">
-            <div class="gd-card p-8 md:p-10 space-y-8">
-                <div class="space-y-4">
+            <div class="apple-panel p-8 md:p-10 space-y-8">
+                <div class="space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span id="entry-auth-badge" class="inline-block px-3 py-1 rounded-full bg-gdSurface text-gdInk text-xs font-bold">인증 완료</span>
-                        <span class="text-xs font-semibold text-gdMuted">1 / 3 단계 · 사망자 입력</span>
+                        <span id="entry-auth-badge" class="inline-block px-3 py-1 rounded-full bg-appleSurface text-appleInk text-xs font-semibold">인증 완료</span>
+                        <span class="text-xs font-medium text-appleMuted">1 / 3 단계 · 사망자 입력</span>
                     </div>
 
-                    <div>
-                        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-gdInk">
-                            상속을 진행할 사망자 정보를 입력해 주세요.
-                        </h2>
-                        <p class="text-sm md:text-base text-gdMuted mt-2 leading-relaxed">
-                            돌아가신 분의 <strong class="text-gdInk">성명</strong>과 <strong class="text-gdInk">고유번호(13자리)</strong>를 입력한 뒤 확인을 눌러 주세요.
-                        </p>
-                    </div>
+                    <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-appleInk">
+                        상속을 진행할 사망자 정보를 입력해 주세요.
+                    </h2>
+                    <p class="text-sm md:text-base text-appleMuted leading-relaxed">
+                        돌아가신 분의 <strong class="text-appleInk font-semibold">성명</strong>과 <strong class="text-appleInk font-semibold">고유번호(13자리)</strong>를 입력한 뒤 확인을 눌러 주세요.
+                    </p>
                 </div>
 
-                <form onsubmit="confirmDeceasedAndGoDashboard(event)" class="gd-subcard p-6 md:p-7 space-y-5" aria-label="사망자 성명 및 고유번호 입력">
+                <form onsubmit="confirmDeceasedAndGoDashboard(event)" class="apple-tile p-6 md:p-7 space-y-5" aria-label="사망자 성명 및 고유번호 입력">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
-                            <label for="entry-deceased-name" class="block text-sm font-bold text-gdInk mb-2">
+                            <label for="entry-deceased-name" class="block text-sm font-semibold text-appleInk mb-2">
                                 사망자 성명 <span class="text-red-600">*</span>
                             </label>
-                            <input type="text" id="entry-deceased-name" name="entryDeceasedName" required placeholder="예: 홍길동" class="w-full px-4 py-3.5 rounded-xl border border-gdHairline text-base bg-white focus:border-gdFocus">
-                            <p class="text-xs text-gdMuted mt-1.5">사망진단서 및 증명서와 동일하게 입력합니다.</p>
+                            <input type="text" id="entry-deceased-name" name="entryDeceasedName" required placeholder="예: 홍길동" class="w-full px-4 py-3.5 rounded-xl border border-appleHairline text-base bg-white focus:border-appleBlueHover">
+                            <p class="text-xs text-appleMuted mt-1.5">사망진단서 및 증명서와 동일하게 입력합니다.</p>
                         </div>
                         <div>
-                            <label for="entry-deceased-id" class="block text-sm font-bold text-gdInk mb-2">
+                            <label for="entry-deceased-id" class="block text-sm font-semibold text-appleInk mb-2">
                                 사망자 고유번호 (13자리) <span class="text-red-600">*</span>
                             </label>
-                            <input type="text" id="entry-deceased-id" name="entryDeceasedId" required maxlength="14" oninput="formatUniqueId(this)" placeholder="000000-0000000" class="w-full px-4 py-3.5 rounded-xl border border-gdHairline text-base bg-white tracking-wider focus:border-gdFocus">
-                            <p class="text-xs text-gdMuted mt-1.5">숫자만 입력해도 하이픈(-)이 자동으로 들어갑니다.</p>
+                            <input type="text" id="entry-deceased-id" name="entryDeceasedId" required maxlength="14" oninput="formatUniqueId(this)" placeholder="000000-0000000" class="w-full px-4 py-3.5 rounded-xl border border-appleHairline text-base bg-white tracking-wider focus:border-appleBlueHover">
+                            <p class="text-xs text-appleMuted mt-1.5">숫자만 입력해도 하이픈(-)이 자동으로 들어갑니다.</p>
                         </div>
                     </div>
 
                     <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <button type="button" onclick="handleLogout()" class="w-full sm:w-auto px-5 py-3.5 rounded-full bg-white hover:bg-gray-100 text-gdInk font-semibold text-sm transition border border-gdHairline">
+                        <button type="button" onclick="handleLogout()" class="w-full sm:w-auto px-5 py-3.5 rounded-full bg-white hover:bg-gray-100 text-appleInk font-semibold text-sm transition border border-appleHairline">
                             ← 로그인 화면으로
                         </button>
-                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 gd-pill-primary font-bold text-base flex items-center justify-center space-x-2">
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 apple-btn-primary font-semibold text-base flex items-center justify-center space-x-2">
                             <span>확인</span>
                             <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
                         </button>
                     </div>
                 </form>
 
-                <div class="gd-subcard p-5 text-sm text-gdMuted leading-relaxed">
-                    <strong class="text-gdInk">안내:</strong> 입력하신 정보는 해지 서류 작성 및 상속인 자격 확인에만 쓰이며, 절차 완료 후 <strong class="text-gdInk">7일 이내 영구 파기</strong>됩니다.
+                <div class="apple-tile p-5 text-sm text-appleMuted leading-relaxed">
+                    <strong class="text-appleInk font-semibold">안내:</strong> 입력하신 정보는 해지 서류 작성 및 상속인 자격 확인에만 쓰이며, 절차 완료 후 <strong class="text-appleInk font-semibold">7일 이내 영구 파기</strong>됩니다.
                 </div>
             </div>
         </section>
 
-        <!-- [VIEW 4] 서류 심사 및 정리 기관 선택 화면 (어르신 친화 간결 레이아웃) -->
+        <!-- [VIEW 4] 서류 심사 및 정리 기관 선택 화면 -->
         <section id="dashboard-view" class="view-section max-w-4xl mx-auto px-6 py-10 space-y-8">
 
             <!-- 상단 요약 헤더 -->
-            <div class="gd-card p-6 md:p-8 space-y-5">
+            <div class="apple-panel p-6 md:p-8 space-y-5">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <div class="flex flex-wrap items-center gap-2 text-xs">
-                            <span id="login-provider-badge" class="px-3 py-1 rounded-full bg-gdSurface text-gdAction font-bold">간편 인증 완료</span>
-                            <span id="dashboard-deceased-id-badge" class="px-3 py-1 rounded-full bg-gdSurface text-gdInk font-bold">고유번호 000000-0******</span>
-                            <span class="text-gdMuted font-semibold">2 / 3 단계 · 서류 및 기관 선택</span>
+                            <span id="login-provider-badge" class="px-3 py-1 rounded-full bg-appleSurface text-appleBlue font-semibold">간편 인증 완료</span>
+                            <span id="dashboard-deceased-id-badge" class="px-3 py-1 rounded-full bg-appleSurface text-appleInk font-semibold">고유번호 000000-0******</span>
+                            <span class="text-appleMuted font-medium">2 / 3 단계 · 서류 및 기관 선택</span>
                         </div>
-                        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-gdInk mt-3">
+                        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-appleInk mt-3">
                             고(故) <span id="banner-deceased-name">홍길동</span> 님 서류 및 정리 기관
                         </h2>
-                        <p class="text-sm md:text-base text-gdMuted mt-1">
-                            현재 <strong id="top-org-count" class="text-gdInk">5개</strong> 기관이 선택되었고, 필수 서류 <strong id="doc-progress-text" class="text-gdInk">2 / 4건</strong>이 확인되었습니다.
+                        <p class="text-sm md:text-base text-appleMuted mt-1">
+                            현재 <strong id="top-org-count" class="text-appleInk font-semibold">5개</strong> 기관이 선택되었고, 필수 서류 <strong id="doc-progress-text" class="text-appleInk font-semibold">2 / 4건</strong>이 확인되었습니다.
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2 shrink-0">
-                        <button type="button" onclick="switchView('deceased-entry-view')" class="px-4 py-2.5 rounded-full bg-gdSurface hover:bg-gray-200/70 text-gdInk font-semibold text-xs md:text-sm border border-gdHairline">
+                        <button type="button" onclick="switchView('deceased-entry-view')" class="px-4 py-2.5 rounded-full bg-appleSurface hover:bg-gray-200/70 text-appleInk font-semibold text-xs md:text-sm border border-appleHairline">
                             사망자 변경
                         </button>
-                        <button type="button" onclick="saveDraftState()" class="px-4 py-2.5 rounded-full bg-gdSurface hover:bg-gray-200/70 text-gdInk font-semibold text-xs md:text-sm border border-gdHairline">
+                        <button type="button" onclick="saveDraftState()" class="px-4 py-2.5 rounded-full bg-appleSurface hover:bg-gray-200/70 text-appleInk font-semibold text-xs md:text-sm border border-appleHairline">
                             임시저장
                         </button>
-                        <button type="button" onclick="openManualModal()" class="px-4 py-2.5 rounded-full bg-gdSurface hover:bg-gray-200/70 text-gdInk font-semibold text-xs md:text-sm border border-gdHairline">
+                        <button type="button" onclick="openManualModal()" class="px-4 py-2.5 rounded-full bg-appleSurface hover:bg-gray-200/70 text-appleInk font-semibold text-xs md:text-sm border border-appleHairline">
                             상속 메뉴얼
                         </button>
                     </div>
                 </div>
 
                 <div>
-                    <div class="w-full h-2.5 bg-gdSurface rounded-full overflow-hidden">
-                        <div id="doc-progress-bar" class="h-full bg-gdAction rounded-full transition-all duration-500" style="width: 50%"></div>
+                    <div class="w-full h-2 bg-appleSurface rounded-full overflow-hidden">
+                        <div id="doc-progress-bar" class="h-full bg-appleBlue rounded-full transition-all duration-500" style="width: 50%"></div>
                     </div>
-                    <p id="current-stage-label" class="text-xs md:text-sm text-gdMuted mt-2">
-                        서류를 올리거나 기관을 고른 뒤, 아래 <strong class="text-gdInk">계좌 및 위임 정보 입력</strong> 버튼으로 다음 화면에 넘어가세요.
+                    <p id="current-stage-label" class="text-xs md:text-sm text-appleMuted mt-2">
+                        서류를 올리거나 기관을 고른 뒤, 아래 <strong class="text-appleInk font-semibold">계좌 및 위임 정보 입력</strong> 버튼으로 다음 화면에 넘어가세요.
                     </p>
                 </div>
             </div>
 
             <!-- 1. 필수 서류 현황 -->
-            <div class="gd-card p-6 md:p-8 space-y-5">
+            <div class="apple-panel p-6 md:p-8 space-y-5">
                 <div>
-                    <h3 class="text-xl font-bold text-gdInk">1. 필수 서류 제출 현황</h3>
-                    <p class="text-sm text-gdMuted mt-1">
+                    <h3 class="text-xl font-semibold text-appleInk">1. 필수 서류 제출 현황</h3>
+                    <p class="text-sm text-appleMuted mt-1">
                         초록: 심사 성공 · 노랑: 심사 중 · 빨강: 다시 올리기 필요 · 회색: 아직 안 올림
                     </p>
                 </div>
 
                 <div class="space-y-3.5" role="region" aria-label="제출 서류별 상태">
-                    <div class="gd-subcard p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="apple-tile p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex items-start space-x-3.5">
                             <span class="w-4 h-4 rounded-full bg-emerald-600 inline-block shrink-0 mt-1.5" role="img" aria-label="초록색 표시등: 심사 성공"></span>
                             <div>
-                                <p class="text-base font-bold text-gdInk">사망진단서 (또는 사체검안서)</p>
-                                <p class="text-sm text-gdMuted mt-0.5">병원·장례식장 발급 · 사망 사실 확인용</p>
+                                <p class="text-base font-semibold text-appleInk">사망진단서 (또는 사체검안서)</p>
+                                <p class="text-sm text-appleMuted mt-0.5">병원·장례식장 발급 · 사망 사실 확인용</p>
                             </div>
                         </div>
-                        <span class="text-xs md:text-sm font-bold text-emerald-800 bg-emerald-100 px-3.5 py-1.5 rounded-full self-start sm:self-center shrink-0">심사 성공</span>
+                        <span class="text-xs md:text-sm font-semibold text-emerald-800 bg-emerald-100 px-3.5 py-1.5 rounded-full self-start sm:self-center shrink-0">심사 성공</span>
                     </div>
 
-                    <div class="gd-subcard p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="apple-tile p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex items-start space-x-3.5">
                             <span class="w-4 h-4 rounded-full bg-amber-400 inline-block shrink-0 mt-1.5" role="img" aria-label="노란색 표시등: 심사 중"></span>
                             <div>
-                                <p class="text-base font-bold text-gdInk">가족관계증명서 (상세)</p>
-                                <p class="text-sm text-gdMuted mt-0.5">전자가족관계등록시스템 무료 발급 · 가족 관계 확인 중</p>
+                                <p class="text-base font-semibold text-appleInk">가족관계증명서 (상세)</p>
+                                <p class="text-sm text-appleMuted mt-0.5">전자가족관계등록시스템 무료 발급 · 가족 관계 확인 중</p>
                             </div>
                         </div>
-                        <span class="text-xs md:text-sm font-bold text-amber-900 bg-amber-100 px-3.5 py-1.5 rounded-full self-start sm:self-center shrink-0">심사 중</span>
+                        <span class="text-xs md:text-sm font-semibold text-amber-900 bg-amber-100 px-3.5 py-1.5 rounded-full self-start sm:self-center shrink-0">심사 중</span>
                     </div>
 
-                    <div id="doc-item-3" class="gd-subcard p-5 border border-red-300 space-y-3">
+                    <div id="doc-item-3" class="apple-tile p-5 border border-red-300 space-y-3">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div class="flex items-start space-x-3.5">
                                 <span id="dot-doc-3" class="w-4 h-4 rounded-full bg-red-600 inline-block shrink-0 mt-1.5" role="img" aria-label="빨간색 표시등: 재전송 필요"></span>
                                 <div>
-                                    <p class="text-base font-bold text-gdInk">유족(신청자) 신분증 사본</p>
-                                    <p class="text-sm text-gdMuted mt-0.5">주민등록증 또는 운전면허증 · 본인 확인용</p>
+                                    <p class="text-base font-semibold text-appleInk">유족(신청자) 신분증 사본</p>
+                                    <p class="text-sm text-appleMuted mt-0.5">주민등록증 또는 운전면허증 · 본인 확인용</p>
                                 </div>
                             </div>
                             <div class="flex items-center space-x-2 shrink-0">
-                                <span id="badge-doc-3" class="text-xs md:text-sm font-bold text-red-800 bg-red-100 px-3.5 py-1.5 rounded-full">다시 올리기</span>
-                                <label class="cursor-pointer text-xs md:text-sm font-bold text-white bg-red-600 hover:bg-red-700 px-4 py-2 rounded-full transition">
+                                <span id="badge-doc-3" class="text-xs md:text-sm font-semibold text-red-800 bg-red-100 px-3.5 py-1.5 rounded-full">다시 올리기</span>
+                                <label class="cursor-pointer text-xs md:text-sm font-semibold text-white bg-red-600 hover:bg-red-700 px-4 py-2 rounded-full transition">
                                     파일 선택
                                     <input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="markDocReuploaded(this)" class="sr-only" aria-label="유족 신분증 사본 재업로드">
                                 </label>
@@ -369,109 +367,109 @@
                         </p>
                     </div>
 
-                    <div id="doc-item-4" class="gd-subcard p-5 space-y-2.5">
+                    <div id="doc-item-4" class="apple-tile p-5 space-y-2.5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div class="flex items-start space-x-3.5">
                                 <span id="dot-doc-4" class="w-4 h-4 rounded-full bg-gray-400 inline-block shrink-0 mt-1.5" role="img" aria-label="회색 표시등: 미제출"></span>
                                 <div>
-                                    <p class="text-base font-bold text-gdInk">기본증명서 (상세) 및 인감증명서</p>
-                                    <p class="text-sm text-gdMuted mt-0.5">기본증명서는 온라인 발급, 인감증명서는 주민센터·정부24 발급</p>
+                                    <p class="text-base font-semibold text-appleInk">기본증명서 (상세) 및 인감증명서</p>
+                                    <p class="text-sm text-appleMuted mt-0.5">기본증명서는 온라인 발급, 인감증명서는 주민센터·정부24 발급</p>
                                 </div>
                             </div>
                             <div class="flex items-center space-x-2 shrink-0">
-                                <span id="badge-doc-4" class="text-xs md:text-sm font-semibold text-gdMuted bg-white border border-gdHairline px-3.5 py-1.5 rounded-full">미제출</span>
-                                <label class="cursor-pointer text-xs md:text-sm font-bold gd-pill-primary px-4 py-2">
+                                <span id="badge-doc-4" class="text-xs md:text-sm font-semibold text-appleMuted bg-white border border-appleHairline px-3.5 py-1.5 rounded-full">미제출</span>
+                                <label class="cursor-pointer text-xs md:text-sm font-semibold apple-btn-primary px-4 py-2">
                                     파일 올리기
                                     <input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="markDocSubmitted(this)" class="sr-only" aria-label="기본증명서 및 인감증명서 업로드">
                                 </label>
                             </div>
                         </div>
-                        <p id="desc-doc-4" class="text-xs md:text-sm text-gdMuted">
+                        <p id="desc-doc-4" class="text-xs md:text-sm text-appleMuted">
                             아직 올리지 않으셨어도 아래에서 기관을 고른 뒤 다음 화면으로 넘어가실 수 있습니다.
                         </p>
                     </div>
                 </div>
 
                 <!-- OCR 인식 정보 간단 확인 -->
-                <div class="gd-subcard p-5 border border-gdHairline space-y-3">
-                    <p class="text-sm font-bold text-gdInk">서류에서 읽힌 주요 정보 확인 (틀리면 바로 고쳐주세요)</p>
+                <div class="apple-tile p-5 border border-appleHairline space-y-3">
+                    <p class="text-sm font-semibold text-appleInk">서류에서 읽힌 주요 정보 확인 (틀리면 바로 고쳐주세요)</p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-sm">
                         <div>
-                            <label for="ocr-deceased" class="block text-xs font-bold text-gdMuted mb-1">고인 성함</label>
-                            <input type="text" id="ocr-deceased" value="홍길동" class="w-full px-3.5 py-2.5 rounded-xl border border-gdHairline bg-white font-semibold text-gdInk">
+                            <label for="ocr-deceased" class="block text-xs font-semibold text-appleMuted mb-1">고인 성함</label>
+                            <input type="text" id="ocr-deceased" value="홍길동" class="w-full px-3.5 py-2.5 rounded-xl border border-appleHairline bg-white font-semibold text-appleInk">
                         </div>
                         <div>
-                            <label for="ocr-death-date" class="block text-xs font-bold text-gdMuted mb-1">사망 날짜</label>
-                            <input type="text" id="ocr-death-date" value="2026-11-18" class="w-full px-3.5 py-2.5 rounded-xl border border-gdHairline bg-white font-semibold text-gdInk">
+                            <label for="ocr-death-date" class="block text-xs font-semibold text-appleMuted mb-1">사망 날짜</label>
+                            <input type="text" id="ocr-death-date" value="2026-11-18" class="w-full px-3.5 py-2.5 rounded-xl border border-appleHairline bg-white font-semibold text-appleInk">
                         </div>
                         <div>
-                            <label for="ocr-relation" class="block text-xs font-bold text-gdMuted mb-1">신청인 관계</label>
-                            <input type="text" id="ocr-relation" value="자녀" class="w-full px-3.5 py-2.5 rounded-xl border border-gdHairline bg-white font-semibold text-gdInk">
+                            <label for="ocr-relation" class="block text-xs font-semibold text-appleMuted mb-1">신청인 관계</label>
+                            <input type="text" id="ocr-relation" value="자녀" class="w-full px-3.5 py-2.5 rounded-xl border border-appleHairline bg-white font-semibold text-appleInk">
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- 2. 정리할 기관 선택 -->
-            <div class="gd-card p-6 md:p-8 space-y-5">
+            <div class="apple-panel p-6 md:p-8 space-y-5">
                 <div>
-                    <h3 class="text-xl font-bold text-gdInk">2. 정리·해지할 기관 선택</h3>
-                    <p class="text-sm text-gdMuted mt-1">
+                    <h3 class="text-xl font-semibold text-appleInk">2. 정리·해지할 기관 선택</h3>
+                    <p class="text-sm text-appleMuted mt-1">
                         5개 기관까지 29,900원 묶음 요금이 적용됩니다. (우체국 내용증명 등기 발송 포함)
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
-                    <label class="flex items-center justify-between p-4 gd-subcard border border-gdHairline cursor-pointer hover:bg-gray-200/60 transition">
-                        <span class="flex items-center space-x-3 font-bold text-gdInk">
-                            <input type="checkbox" checked onchange="recalcFee()" class="org-chk w-5 h-5 rounded border-gray-400 text-gdAction">
+                    <label class="flex items-center justify-between p-4 apple-tile border border-appleHairline cursor-pointer hover:bg-gray-200/60 transition">
+                        <span class="flex items-center space-x-3 font-semibold text-appleInk">
+                            <input type="checkbox" checked onchange="recalcFee()" class="org-chk w-5 h-5 rounded border-gray-400 text-appleBlue">
                             <span>KB국민은행 (계좌 해지·잔액)</span>
                         </span>
-                        <span class="text-xs font-semibold text-gdMuted">은행</span>
+                        <span class="text-xs font-medium text-appleMuted">은행</span>
                     </label>
-                    <label class="flex items-center justify-between p-4 gd-subcard border border-gdHairline cursor-pointer hover:bg-gray-200/60 transition">
-                        <span class="flex items-center space-x-3 font-bold text-gdInk">
-                            <input type="checkbox" checked onchange="recalcFee()" class="org-chk w-5 h-5 rounded border-gray-400 text-gdAction">
+                    <label class="flex items-center justify-between p-4 apple-tile border border-appleHairline cursor-pointer hover:bg-gray-200/60 transition">
+                        <span class="flex items-center space-x-3 font-semibold text-appleInk">
+                            <input type="checkbox" checked onchange="recalcFee()" class="org-chk w-5 h-5 rounded border-gray-400 text-appleBlue">
                             <span>삼성생명 (보험 해지·환급금)</span>
                         </span>
-                        <span class="text-xs font-semibold text-gdMuted">보험</span>
+                        <span class="text-xs font-medium text-appleMuted">보험</span>
                     </label>
-                    <label class="flex items-center justify-between p-4 gd-subcard border border-gdHairline cursor-pointer hover:bg-gray-200/60 transition">
-                        <span class="flex items-center space-x-3 font-bold text-gdInk">
-                            <input type="checkbox" checked onchange="recalcFee()" class="org-chk w-5 h-5 rounded border-gray-400 text-gdAction">
+                    <label class="flex items-center justify-between p-4 apple-tile border border-appleHairline cursor-pointer hover:bg-gray-200/60 transition">
+                        <span class="flex items-center space-x-3 font-semibold text-appleInk">
+                            <input type="checkbox" checked onchange="recalcFee()" class="org-chk w-5 h-5 rounded border-gray-400 text-appleBlue">
                             <span>KT 통신 (휴대폰·인터넷 해지)</span>
                         </span>
-                        <span class="text-xs font-semibold text-gdMuted">통신</span>
+                        <span class="text-xs font-medium text-appleMuted">통신</span>
                     </label>
-                    <label class="flex items-center justify-between p-4 gd-subcard border border-gdHairline cursor-pointer hover:bg-gray-200/60 transition">
-                        <span class="flex items-center space-x-3 font-bold text-gdInk">
-                            <input type="checkbox" checked onchange="recalcFee()" class="org-chk w-5 h-5 rounded border-gray-400 text-gdAction">
+                    <label class="flex items-center justify-between p-4 apple-tile border border-appleHairline cursor-pointer hover:bg-gray-200/60 transition">
+                        <span class="flex items-center space-x-3 font-semibold text-appleInk">
+                            <input type="checkbox" checked onchange="recalcFee()" class="org-chk w-5 h-5 rounded border-gray-400 text-appleBlue">
                             <span>코웨이 정수기 (렌탈 해지)</span>
                         </span>
-                        <span class="text-xs font-semibold text-gdMuted">렌탈</span>
+                        <span class="text-xs font-medium text-appleMuted">렌탈</span>
                     </label>
-                    <label class="flex items-center justify-between p-4 gd-subcard border border-gdHairline cursor-pointer hover:bg-gray-200/60 transition">
-                        <span class="flex items-center space-x-3 font-bold text-gdInk">
-                            <input type="checkbox" checked onchange="recalcFee()" class="org-chk w-5 h-5 rounded border-gray-400 text-gdAction">
+                    <label class="flex items-center justify-between p-4 apple-tile border border-appleHairline cursor-pointer hover:bg-gray-200/60 transition">
+                        <span class="flex items-center space-x-3 font-semibold text-appleInk">
+                            <input type="checkbox" checked onchange="recalcFee()" class="org-chk w-5 h-5 rounded border-gray-400 text-appleBlue">
                             <span>넷플릭스 · 정기구독 해지</span>
                         </span>
-                        <span class="text-xs font-semibold text-gdMuted">구독</span>
+                        <span class="text-xs font-medium text-appleMuted">구독</span>
                     </label>
-                    <label class="flex items-center justify-between p-4 gd-subcard border border-gdHairline cursor-pointer hover:bg-gray-200/60 transition">
-                        <span class="flex items-center space-x-3 font-bold text-gdInk">
-                            <input type="checkbox" onchange="recalcFee()" class="org-chk w-5 h-5 rounded border-gray-400 text-gdAction">
+                    <label class="flex items-center justify-between p-4 apple-tile border border-appleHairline cursor-pointer hover:bg-gray-200/60 transition">
+                        <span class="flex items-center space-x-3 font-semibold text-appleInk">
+                            <input type="checkbox" onchange="recalcFee()" class="org-chk w-5 h-5 rounded border-gray-400 text-appleBlue">
                             <span>네이버·구글 계정 정리</span>
                         </span>
-                        <span class="text-xs font-semibold text-gdMuted">계정</span>
+                        <span class="text-xs font-medium text-appleMuted">계정</span>
                     </label>
                 </div>
 
-                <div class="p-5 gd-subcard border border-gdHairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="p-5 apple-tile border border-appleHairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <p class="text-sm text-gdMuted">선택 기관: <strong id="basket-count" class="text-gdInk">5개 기관</strong></p>
-                        <p class="text-xl font-bold text-gdInk mt-0.5">예상 수수료: <span id="basket-fee" class="text-gdAction">29,900</span>원</p>
+                        <p class="text-sm text-appleMuted">선택 기관: <strong id="basket-count" class="text-appleInk font-semibold">5개 기관</strong></p>
+                        <p class="text-xl font-semibold text-appleInk mt-0.5">예상 수수료: <span id="basket-fee" class="text-appleBlue">29,900</span>원</p>
                     </div>
-                    <button type="button" onclick="goToAccountClaimView()" class="w-full sm:w-auto px-7 py-4 gd-pill-primary font-bold text-sm md:text-base flex items-center justify-center space-x-2">
+                    <button type="button" onclick="goToAccountClaimView()" class="w-full sm:w-auto px-7 py-4 apple-btn-primary font-semibold text-sm md:text-base flex items-center justify-center space-x-2">
                         <span>계좌 및 위임 정보 입력으로 이동</span>
                         <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
                     </button>
@@ -479,23 +477,23 @@
             </div>
 
             <!-- 간단한 핵심 기한 안내 -->
-            <div class="gd-card p-6 md:p-8 space-y-3">
+            <div class="apple-panel p-6 md:p-8 space-y-3">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-lg font-bold text-gdInk">꼭 기억할 상속 기한</h3>
-                    <button type="button" onclick="openManualModal()" class="text-sm font-semibold text-gdAction hover:underline">자세히 보기</button>
+                    <h3 class="text-lg font-semibold text-appleInk">꼭 기억할 상속 기한</h3>
+                    <button type="button" onclick="openManualModal()" class="text-sm font-semibold text-appleBlue hover:underline">자세히 보기 &rsaquo;</button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-sm">
-                    <div class="gd-subcard p-4">
-                        <p class="font-bold text-gdInk">사망신고 · 1개월 이내</p>
-                        <p class="text-xs md:text-sm text-gdMuted mt-1">사망일로부터 1개월 내 주민센터 신고</p>
+                    <div class="apple-tile p-4">
+                        <p class="font-semibold text-appleInk">사망신고 · 1개월 이내</p>
+                        <p class="text-xs md:text-sm text-appleMuted mt-1">사망일로부터 1개월 내 주민센터 신고</p>
                     </div>
-                    <div class="gd-subcard p-4">
-                        <p class="font-bold text-gdInk">포기·한정승인 · 3개월 이내</p>
-                        <p class="text-xs md:text-sm text-gdMuted mt-1">빚이 많을 수 있다면 3개월 내 법원 신청</p>
+                    <div class="apple-tile p-4">
+                        <p class="font-semibold text-appleInk">포기·한정승인 · 3개월 이내</p>
+                        <p class="text-xs md:text-sm text-appleMuted mt-1">빚이 많을 수 있다면 3개월 내 법원 신청</p>
                     </div>
-                    <div class="gd-subcard p-4">
-                        <p class="font-bold text-gdInk">상속세 신고 · 6개월 이내</p>
-                        <p class="text-xs md:text-sm text-gdMuted mt-1">사망일이 속한 달 말일부터 6개월 이내</p>
+                    <div class="apple-tile p-4">
+                        <p class="font-semibold text-appleInk">상속세 신고 · 6개월 이내</p>
+                        <p class="text-xs md:text-sm text-appleMuted mt-1">사망일이 속한 달 말일부터 6개월 이내</p>
                     </div>
                 </div>
             </div>
@@ -503,44 +501,44 @@
 
         <!-- [VIEW 5] 계좌 · 알림 · 전자 위임 전용 다음 화면 -->
         <section id="account-claim-view" class="view-section max-w-3xl mx-auto px-6 py-12">
-            <div class="gd-card p-8 md:p-10 space-y-6">
+            <div class="apple-panel p-8 md:p-10 space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="px-3 py-1 rounded-full bg-gdSurface text-gdAction text-xs font-bold">3 / 3 단계 · 계좌 및 전자 위임</span>
-                    <button type="button" onclick="switchView('dashboard-view')" class="text-sm font-semibold text-gdMuted hover:text-gdInk">
+                    <span class="px-3 py-1 rounded-full bg-appleSurface text-appleBlue text-xs font-semibold">3 / 3 단계 · 계좌 및 전자 위임</span>
+                    <button type="button" onclick="switchView('dashboard-view')" class="text-sm font-semibold text-appleMuted hover:text-appleInk">
                         ← 서류·기관 선택으로 돌아가기
                     </button>
                 </div>
 
                 <div>
-                    <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-gdInk">
+                    <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-appleInk">
                         환급 받을 계좌와 신청인 정보를 적어주세요.
                     </h2>
-                    <p class="text-sm md:text-base text-gdMuted mt-1.5">
-                        고(故) <strong id="claim-deceased-name" class="text-gdInk">홍길동</strong> 님 · 선택 <strong id="claim-org-count" class="text-gdInk">5개 기관</strong> · 예상 수수료 <strong id="claim-fee" class="text-gdAction">29,900</strong>원
+                    <p class="text-sm md:text-base text-appleMuted mt-1.5">
+                        고(故) <strong id="claim-deceased-name" class="text-appleInk font-semibold">홍길동</strong> 님 · 선택 <strong id="claim-org-count" class="text-appleInk font-semibold">5개 기관</strong> · 예상 수수료 <strong id="claim-fee" class="text-appleBlue">29,900</strong>원
                     </p>
                 </div>
 
                 <form onsubmit="submitClaimForm(event)" class="space-y-6 text-sm" aria-label="상속 대행 신청인 정보 및 환급 계좌 입력 폼">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="heir-name" class="block text-sm font-bold text-gdInk mb-1.5">신청인(상속인) 성명 <span class="text-red-600">*</span></label>
-                            <input type="text" id="heir-name" name="heirName" required placeholder="본인 성함 입력" class="w-full px-4 py-3 rounded-xl border border-gdHairline text-base bg-white focus:border-gdFocus">
+                            <label for="heir-name" class="block text-sm font-semibold text-appleInk mb-1.5">신청인(상속인) 성명 <span class="text-red-600">*</span></label>
+                            <input type="text" id="heir-name" name="heirName" required placeholder="본인 성함 입력" class="w-full px-4 py-3 rounded-xl border border-appleHairline text-base bg-white focus:border-appleBlueHover">
                         </div>
                         <div>
-                            <label for="heir-phone" class="block text-sm font-bold text-gdInk mb-1.5">알림 받을 휴대폰 번호 <span class="text-red-600">*</span></label>
-                            <input type="tel" id="heir-phone" name="heirPhone" required placeholder="010-0000-0000" class="w-full px-4 py-3 rounded-xl border border-gdHairline text-base bg-white focus:border-gdFocus">
+                            <label for="heir-phone" class="block text-sm font-semibold text-appleInk mb-1.5">알림 받을 휴대폰 번호 <span class="text-red-600">*</span></label>
+                            <input type="tel" id="heir-phone" name="heirPhone" required placeholder="010-0000-0000" class="w-full px-4 py-3 rounded-xl border border-appleHairline text-base bg-white focus:border-appleBlueHover">
                         </div>
                     </div>
 
-                    <div class="gd-subcard p-5 border border-gdHairline space-y-3.5">
+                    <div class="apple-tile p-5 border border-appleHairline space-y-3.5">
                         <div>
-                            <h3 class="text-base font-bold text-gdInk">환급금·잔액 받을 계좌 (본인 명의)</h3>
-                            <p class="text-xs md:text-sm text-gdMuted mt-0.5">해지 후 환급금이 생기면 신청인 본인 명의 계좌로 입금됩니다.</p>
+                            <h3 class="text-base font-semibold text-appleInk">환급금·잔액 받을 계좌 (본인 명의)</h3>
+                            <p class="text-xs md:text-sm text-appleMuted mt-0.5">해지 후 환급금이 생기면 신청인 본인 명의 계좌로 입금됩니다.</p>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
-                                <label for="refund-bank" class="block text-xs font-bold text-gdMuted mb-1">은행 선택</label>
-                                <select id="refund-bank" name="refundBank" class="w-full px-3.5 py-3 rounded-xl border border-gdHairline text-sm bg-white focus:border-gdFocus">
+                                <label for="refund-bank" class="block text-xs font-semibold text-appleMuted mb-1">은행 선택</label>
+                                <select id="refund-bank" name="refundBank" class="w-full px-3.5 py-3 rounded-xl border border-appleHairline text-sm bg-white focus:border-appleBlueHover">
                                     <option value="KB국민은행">KB국민은행</option>
                                     <option value="신한은행">신한은행</option>
                                     <option value="우리은행">우리은행</option>
@@ -550,45 +548,45 @@
                                 </select>
                             </div>
                             <div class="sm:col-span-2">
-                                <label for="refund-account" class="block text-xs font-bold text-gdMuted mb-1">계좌번호</label>
-                                <input type="text" id="refund-account" name="refundAccount" inputmode="numeric" placeholder="숫자만 입력 (예: 12345601000123)" class="w-full px-4 py-3 rounded-xl border border-gdHairline text-base bg-white focus:border-gdFocus">
+                                <label for="refund-account" class="block text-xs font-semibold text-appleMuted mb-1">계좌번호</label>
+                                <input type="text" id="refund-account" name="refundAccount" inputmode="numeric" placeholder="숫자만 입력 (예: 12345601000123)" class="w-full px-4 py-3 rounded-xl border border-appleHairline text-base bg-white focus:border-appleBlueHover">
                             </div>
                         </div>
                     </div>
 
-                    <div class="gd-subcard p-5 border border-gdHairline space-y-2.5">
-                        <p class="text-sm font-bold text-gdInk">진행 소식 알림 방법</p>
-                        <div class="flex flex-wrap gap-5 text-sm text-gdMuted">
+                    <div class="apple-tile p-5 border border-appleHairline space-y-2.5">
+                        <p class="text-sm font-semibold text-appleInk">진행 소식 알림 방법</p>
+                        <div class="flex flex-wrap gap-5 text-sm text-appleMuted">
                             <label class="inline-flex items-center space-x-2 cursor-pointer">
-                                <input type="checkbox" checked class="w-4 h-4 rounded border-gray-400 text-gdAction">
+                                <input type="checkbox" checked class="w-4 h-4 rounded border-gray-400 text-appleBlue">
                                 <span>카카오톡</span>
                             </label>
                             <label class="inline-flex items-center space-x-2 cursor-pointer">
-                                <input type="checkbox" checked class="w-4 h-4 rounded border-gray-400 text-gdAction">
+                                <input type="checkbox" checked class="w-4 h-4 rounded border-gray-400 text-appleBlue">
                                 <span>문자(SMS)</span>
                             </label>
                             <label class="inline-flex items-center space-x-2 cursor-pointer">
-                                <input type="checkbox" checked class="w-4 h-4 rounded border-gray-400 text-gdAction">
+                                <input type="checkbox" checked class="w-4 h-4 rounded border-gray-400 text-appleBlue">
                                 <span>이메일</span>
                             </label>
                         </div>
                     </div>
 
                     <div class="space-y-3">
-                        <div class="p-4 gd-subcard text-xs md:text-sm text-gdMuted leading-relaxed">
-                            <strong class="text-gdInk">전자 위임 안내:</strong> 선택한 기관의 해지 신청서 작성, 서류 제출, 우체국 등기 발송 대행까지만 위임하며, 저희가 현금을 대신 찾아 보관하지 않습니다.
+                        <div class="p-4 apple-tile text-xs md:text-sm text-appleMuted leading-relaxed">
+                            <strong class="text-appleInk font-semibold">전자 위임 안내:</strong> 선택한 기관의 해지 신청서 작성, 서류 제출, 우체국 등기 발송 대행까지만 위임하며, 저희가 현금을 대신 찾아 보관하지 않습니다.
                         </div>
                         <label class="flex items-start space-x-3 text-sm cursor-pointer">
-                            <input type="checkbox" id="form-confirm-chk" required class="mt-1 w-4 h-4 rounded border-gray-400 text-gdAction">
-                            <span class="text-gdMuted">위 내용을 확인했으며, 상속인으로서 전자 위임 및 최소 정보 수집에 동의합니다.</span>
+                            <input type="checkbox" id="form-confirm-chk" required class="mt-1 w-4 h-4 rounded border-gray-400 text-appleBlue">
+                            <span class="text-appleMuted">위 내용을 확인했으며, 상속인으로서 전자 위임 및 최소 정보 수집에 동의합니다.</span>
                         </label>
                     </div>
 
                     <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                        <button type="button" onclick="saveDraftState()" class="w-full sm:w-1/3 py-3.5 rounded-full bg-gdSurface hover:bg-gray-200/70 text-gdInk font-bold text-sm border border-gdHairline">
+                        <button type="button" onclick="saveDraftState()" class="w-full sm:w-1/3 py-3.5 rounded-full bg-appleSurface hover:bg-gray-200/70 text-appleInk font-semibold text-sm border border-appleHairline">
                             임시저장
                         </button>
-                        <button type="submit" class="w-full sm:w-2/3 py-3.5 gd-pill-primary font-bold text-base">
+                        <button type="submit" class="w-full sm:w-2/3 py-3.5 apple-btn-primary font-semibold text-base">
                             신청 접수 완료하기
                         </button>
                     </div>
@@ -598,81 +596,81 @@
 
         <!-- [VIEW 6] 일괄 대행 신청 접수 완료 화면 -->
         <section id="completion-view" class="view-section max-w-3xl mx-auto px-6 py-12">
-            <div class="gd-card p-8 md:p-10 space-y-8">
+            <div class="apple-panel p-8 md:p-10 space-y-8">
                 <div class="text-center space-y-3">
-                    <div class="w-12 h-12 rounded-full bg-gdSurface border border-gdHairline text-gdAction flex items-center justify-center text-lg mx-auto">
+                    <div class="w-12 h-12 rounded-full bg-appleSurface border border-appleHairline text-appleBlue flex items-center justify-center text-lg mx-auto">
                         <i class="fa-solid fa-check" aria-hidden="true"></i>
                     </div>
-                    <span class="inline-block px-3 py-1 rounded-full bg-gdSurface text-gdMuted text-xs font-bold">
+                    <span class="inline-block px-3 py-1 rounded-full bg-appleSurface text-appleMuted text-xs font-semibold">
                         접수 완료
                     </span>
-                    <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-gdInk">
+                    <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-appleInk">
                         <span id="done-heir-name">신청자</span> 님의 신청이 접수되었습니다.
                     </h2>
-                    <p class="text-sm md:text-base text-gdMuted max-w-xl mx-auto leading-relaxed">
-                        고(故) <strong id="done-deceased-name" class="text-gdInk">홍길동</strong> 님 관련 <strong id="done-org-count" class="text-gdAction">5개 기관</strong> 대행 건이 등록되었습니다. 서류 검증 완료 즉시 우체국 e-그린우편으로 발송되며 등기 추적 번호가 발급됩니다.
+                    <p class="text-sm md:text-base text-appleMuted max-w-xl mx-auto leading-relaxed">
+                        고(故) <strong id="done-deceased-name" class="text-appleInk font-semibold">홍길동</strong> 님 관련 <strong id="done-org-count" class="text-appleBlue">5개 기관</strong> 대행 건이 등록되었습니다. 서류 검증 완료 즉시 우체국 e-그린우편으로 발송되며 등기 추적 번호가 발급됩니다.
                     </p>
                 </div>
 
-                <div class="gd-subcard p-6 border border-gdHairline space-y-4 text-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gdHairline">
-                        <span class="font-bold text-gdInk">접수 내역 요약</span>
-                        <span id="done-receipt-no" class="px-3 py-1 rounded-full bg-white border border-gdHairline font-mono font-bold text-gdInk">#AL-REQ-2026-9482</span>
+                <div class="apple-tile p-6 border border-appleHairline space-y-4 text-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-appleHairline">
+                        <span class="font-semibold text-appleInk">접수 내역 요약</span>
+                        <span id="done-receipt-no" class="px-3 py-1 rounded-full bg-white border border-appleHairline font-mono font-semibold text-appleInk">#AL-REQ-2026-9482</span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div class="p-3.5 rounded-xl bg-white border border-gdHairline">
-                            <p class="text-xs text-gdMuted">신청인 · 연락처</p>
-                            <p id="done-heir-summary" class="font-bold text-gdInk mt-1">홍길동 · 010-0000-0000</p>
+                        <div class="p-3.5 rounded-xl bg-white border border-appleHairline">
+                            <p class="text-xs text-appleMuted">신청인 · 연락처</p>
+                            <p id="done-heir-summary" class="font-semibold text-appleInk mt-1">홍길동 · 010-0000-0000</p>
                         </div>
-                        <div class="p-3.5 rounded-xl bg-white border border-gdHairline">
-                            <p class="text-xs text-gdMuted">사망자 · 선택 기관</p>
-                            <p id="done-target-summary" class="font-bold text-gdInk mt-1">고(故) 홍길동 님 · 5개 기관</p>
+                        <div class="p-3.5 rounded-xl bg-white border border-appleHairline">
+                            <p class="text-xs text-appleMuted">사망자 · 선택 기관</p>
+                            <p id="done-target-summary" class="font-semibold text-appleInk mt-1">고(故) 홍길동 님 · 5개 기관</p>
                         </div>
-                        <div class="p-3.5 rounded-xl bg-white border border-gdHairline">
-                            <p class="text-xs text-gdMuted">환급 수령 계좌</p>
-                            <p id="done-account-summary" class="font-bold text-gdInk mt-1">KB국민은행 · 미입력</p>
+                        <div class="p-3.5 rounded-xl bg-white border border-appleHairline">
+                            <p class="text-xs text-appleMuted">환급 수령 계좌</p>
+                            <p id="done-account-summary" class="font-semibold text-appleInk mt-1">KB국민은행 · 미입력</p>
                         </div>
-                        <div class="p-3.5 rounded-xl bg-white border border-gdHairline">
-                            <p class="text-xs text-gdMuted">예상 대행 수수료</p>
-                            <p id="done-fee-summary" class="font-bold text-gdAction text-base mt-1">29,900원 (등기 발송 포함)</p>
+                        <div class="p-3.5 rounded-xl bg-white border border-appleHairline">
+                            <p class="text-xs text-appleMuted">예상 대행 수수료</p>
+                            <p id="done-fee-summary" class="font-semibold text-appleBlue text-base mt-1">29,900원 (등기 발송 포함)</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="space-y-3 text-sm">
-                    <h3 class="font-bold text-base text-gdInk">앞으로 진행되는 순서</h3>
+                    <h3 class="font-semibold text-base text-appleInk">앞으로 진행되는 순서</h3>
                     <ol class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <li class="gd-subcard p-4 space-y-1">
-                            <p class="font-bold text-gdInk">1. 서류 확인 및 양식 작성</p>
-                            <p class="text-xs md:text-sm text-gdMuted">제출된 서류와 정보를 바탕으로 기관 해지 양식을 만듭니다.</p>
+                        <li class="apple-tile p-4 space-y-1">
+                            <p class="font-semibold text-appleInk">1. 서류 확인 및 양식 작성</p>
+                            <p class="text-xs md:text-sm text-appleMuted">제출된 서류와 정보를 바탕으로 기관 해지 양식을 만듭니다.</p>
                         </li>
-                        <li class="gd-subcard p-4 space-y-1">
-                            <p class="font-bold text-gdInk">2. 우체국 등기 발송 및 번호 안내</p>
-                            <p class="text-xs md:text-sm text-gdMuted">우체국 e-그린우편 발송 후 등기 추적 번호를 알려드립니다.</p>
+                        <li class="apple-tile p-4 space-y-1">
+                            <p class="font-semibold text-appleInk">2. 우체국 등기 발송 및 번호 안내</p>
+                            <p class="text-xs md:text-sm text-appleMuted">우체국 e-그린우편 발송 후 등기 추적 번호를 알려드립니다.</p>
                         </li>
-                        <li class="gd-subcard p-4 space-y-1">
-                            <p class="font-bold text-gdInk">3. 기관 해지·환급 입금</p>
-                            <p class="text-xs md:text-sm text-gdMuted">기관 처리 후 환급금이 본인 명의 계좌로 입금됩니다.</p>
+                        <li class="apple-tile p-4 space-y-1">
+                            <p class="font-semibold text-appleInk">3. 기관 해지·환급 입금</p>
+                            <p class="text-xs md:text-sm text-appleMuted">기관 처리 후 환급금이 본인 명의 계좌로 입금됩니다.</p>
                         </li>
-                        <li class="gd-subcard p-4 space-y-1">
-                            <p class="font-bold text-gdInk">4. 완료 안내 및 7일 내 파기</p>
-                            <p class="text-xs md:text-sm text-gdMuted">완료 내역을 안내하며 서류는 7일 이내 영구 파기합니다.</p>
+                        <li class="apple-tile p-4 space-y-1">
+                            <p class="font-semibold text-appleInk">4. 완료 안내 및 7일 내 파기</p>
+                            <p class="text-xs md:text-sm text-appleMuted">완료 내역을 안내하며 서류는 7일 이내 영구 파기합니다.</p>
                         </li>
                     </ol>
                 </div>
 
-                <div class="p-4 gd-subcard border border-gdHairline text-xs md:text-sm text-gdMuted leading-relaxed">
-                    우체국 등기 발송 전 취소 시 수수료 <strong class="text-gdInk">100% 환불</strong>되며, 모든 서류는 대행 완료 후 <strong class="text-gdInk">7일 이내 영구 파기</strong>됩니다.
+                <div class="p-4 apple-tile border border-appleHairline text-xs md:text-sm text-appleMuted leading-relaxed">
+                    우체국 등기 발송 전 취소 시 수수료 <strong class="text-appleInk font-semibold">100% 환불</strong>되며, 모든 서류는 대행 완료 후 <strong class="text-appleInk font-semibold">7일 이내 영구 파기</strong>됩니다.
                 </div>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-                    <button type="button" onclick="switchView('dashboard-view')" class="w-full sm:w-auto px-6 py-3.5 gd-pill-primary font-bold text-sm">
+                    <button type="button" onclick="switchView('dashboard-view')" class="w-full sm:w-auto px-6 py-3.5 apple-btn-primary font-semibold text-sm">
                         서류·기관 화면으로 돌아가기
                     </button>
-                    <button type="button" onclick="openManualModal()" class="w-full sm:w-auto px-6 py-3.5 gd-pill-secondary font-bold text-sm">
-                        상속 절차 메뉴얼 보기
+                    <button type="button" onclick="openManualModal()" class="w-full sm:w-auto px-6 py-3.5 apple-btn-outline font-semibold text-sm">
+                        상속 절차 메뉴얼 보기 &rsaquo;
                     </button>
-                    <button type="button" onclick="switchView('deceased-entry-view')" class="w-full sm:w-auto px-5 py-3.5 rounded-full bg-gdSurface hover:bg-gray-200/70 text-gdInk font-bold text-sm border border-gdHairline">
+                    <button type="button" onclick="switchView('deceased-entry-view')" class="w-full sm:w-auto px-5 py-3.5 rounded-full bg-appleSurface hover:bg-gray-200/70 text-appleInk font-semibold text-sm border border-appleHairline">
                         다른 사망자 입력
                     </button>
                 </div>
@@ -683,30 +681,30 @@
 
     <!-- [MODAL 1] 상속 절차 메뉴얼 모달 -->
     <div id="manual-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="manual-modal-title" onclick="if(event.target === this) closeManualModal()">
-        <div class="bg-white rounded-[24px] border border-gdHairline max-w-2xl w-full max-h-[85vh] overflow-y-auto p-7 md:p-9 shadow-xl relative">
-            <div class="flex items-start justify-between gap-4 pb-5 border-b border-gdHairline">
+        <div class="bg-white rounded-[24px] border border-appleHairline max-w-2xl w-full max-h-[85vh] overflow-y-auto p-7 md:p-9 relative">
+            <div class="flex items-start justify-between gap-4 pb-5 border-b border-appleHairline">
                 <div>
-                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-gdSurface text-gdAction text-xs font-bold">법령 근거 안내</span>
-                    <h2 id="manual-modal-title" class="text-2xl font-bold text-gdInk mt-1.5">상속 절차 및 필요 서류 안내</h2>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-appleSurface text-appleBlue text-xs font-semibold">법령 근거 안내</span>
+                    <h2 id="manual-modal-title" class="text-2xl font-semibold text-appleInk mt-1.5">상속 절차 및 필요 서류 안내</h2>
                 </div>
-                <button type="button" onclick="closeManualModal()" aria-label="상속 메뉴얼 창 닫기" class="w-9 h-9 rounded-full bg-gdSurface hover:bg-gray-200/70 flex items-center justify-center text-gdInk transition shrink-0">
+                <button type="button" onclick="closeManualModal()" aria-label="상속 메뉴얼 창 닫기" class="w-9 h-9 rounded-full bg-appleSurface hover:bg-gray-200/70 flex items-center justify-center text-appleInk transition shrink-0">
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
             </div>
 
-            <div class="space-y-5 mt-6 text-sm text-gdMuted leading-relaxed">
-                <section class="gd-subcard p-5 space-y-2">
-                    <h3 class="font-bold text-base text-gdInk">1. 상속 절차 순서</h3>
+            <div class="space-y-5 mt-6 text-sm text-appleMuted leading-relaxed">
+                <section class="apple-tile p-5 space-y-2">
+                    <h3 class="font-semibold text-base text-appleInk">1. 상속 절차 순서</h3>
                     <ul class="list-disc pl-5 space-y-1.5">
-                        <li><strong class="text-gdInk">사망신고 (1개월 이내):</strong> 사망일로부터 1개월 이내 주민센터 신고</li>
-                        <li><strong class="text-gdInk">안심상속 조회:</strong> 사망일이 속한 달 말일부터 1년 이내 금융·토지·세금 조회</li>
-                        <li><strong class="text-gdInk">상속 포기·한정승인 (3개월 이내):</strong> 빚이 많을 수 있다면 3개월 내 가정법원 결정</li>
-                        <li><strong class="text-gdInk">상속세 신고 (6개월 이내):</strong> 사망일이 속한 달 말일부터 6개월 이내 신고</li>
+                        <li><strong class="text-appleInk font-semibold">사망신고 (1개월 이내):</strong> 사망일로부터 1개월 이내 주민센터 신고</li>
+                        <li><strong class="text-appleInk font-semibold">안심상속 조회:</strong> 사망일이 속한 달 말일부터 1년 이내 금융·토지·세금 조회</li>
+                        <li><strong class="text-appleInk font-semibold">상속 포기·한정승인 (3개월 이내):</strong> 빚이 많을 수 있다면 3개월 내 가정법원 결정</li>
+                        <li><strong class="text-appleInk font-semibold">상속세 신고 (6개월 이내):</strong> 사망일이 속한 달 말일부터 6개월 이내 신고</li>
                     </ul>
                 </section>
 
-                <section class="gd-subcard p-5 space-y-2">
-                    <h3 class="font-bold text-base text-gdInk">2. 주로 필요한 서류</h3>
+                <section class="apple-tile p-5 space-y-2">
+                    <h3 class="font-semibold text-base text-appleInk">2. 주로 필요한 서류</h3>
                     <ul class="list-disc pl-5 space-y-1.5">
                         <li>사망진단서 또는 사체검안서</li>
                         <li>고인 기준 기본증명서(상세), 가족관계증명서(상세)</li>
@@ -715,7 +713,7 @@
                 </section>
 
                 <section class="p-5 rounded-2xl bg-red-50/70 border border-red-200 space-y-2">
-                    <h3 class="font-bold text-base text-red-900">3. 주의할 점</h3>
+                    <h3 class="font-semibold text-base text-red-900">3. 주의할 점</h3>
                     <ul class="list-disc pl-5 space-y-1.5 text-red-950">
                         <li>상속 포기·한정승인 기한(3개월) 전에는 고인 계좌 돈을 함부로 쓰지 않는 것이 안전합니다.</li>
                         <li>사망 후 고인 명의 인감증명서 발급·사용은 금지됩니다.</li>
@@ -724,10 +722,10 @@
             </div>
 
             <div class="mt-7 flex justify-end gap-3">
-                <button type="button" onclick="closeManualModal(); goToDashboardOrLogin();" class="px-6 py-2.5 gd-pill-primary font-bold text-sm">
+                <button type="button" onclick="closeManualModal(); goToDashboardOrLogin();" class="px-6 py-2.5 apple-btn-primary font-semibold text-sm">
                     서류 화면으로 가기
                 </button>
-                <button type="button" onclick="closeManualModal()" class="px-6 py-2.5 rounded-full bg-gdSurface hover:bg-gray-200/70 text-gdInk font-bold text-sm border border-gdHairline">
+                <button type="button" onclick="closeManualModal()" class="px-6 py-2.5 rounded-full bg-appleSurface hover:bg-gray-200/70 text-appleInk font-semibold text-sm border border-appleHairline">
                     닫기
                 </button>
             </div>
@@ -736,38 +734,38 @@
 
     <!-- [MODAL 2] 약관 / 개인정보 / 환불 / 쿠키 정책 모달 -->
     <div id="policy-modal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title" onclick="if(event.target === this) closePolicyModal()">
-        <div class="bg-white rounded-[24px] border border-gdHairline max-w-lg w-full p-7 shadow-xl">
-            <div class="flex items-center justify-between pb-4 border-b border-gdHairline">
-                <h2 id="policy-modal-title" class="text-lg font-bold text-gdInk">정책 안내</h2>
-                <button type="button" onclick="closePolicyModal()" aria-label="정책 창 닫기" class="w-8 h-8 rounded-full bg-gdSurface flex items-center justify-center text-gdInk">
+        <div class="bg-white rounded-[24px] border border-appleHairline max-w-lg w-full p-7">
+            <div class="flex items-center justify-between pb-4 border-b border-appleHairline">
+                <h2 id="policy-modal-title" class="text-lg font-semibold text-appleInk">정책 안내</h2>
+                <button type="button" onclick="closePolicyModal()" aria-label="정책 창 닫기" class="w-8 h-8 rounded-full bg-appleSurface flex items-center justify-center text-appleInk">
                     <i class="fa-solid fa-xmark" aria-hidden="true"></i>
                 </button>
             </div>
-            <div id="policy-modal-body" class="py-5 text-sm text-gdMuted leading-relaxed space-y-2"></div>
-            <button type="button" onclick="closePolicyModal()" class="w-full py-3 gd-pill-primary font-bold text-sm">확인</button>
+            <div id="policy-modal-body" class="py-5 text-sm text-appleMuted leading-relaxed space-y-2"></div>
+            <button type="button" onclick="closePolicyModal()" class="w-full py-3 apple-btn-primary font-semibold text-sm">확인</button>
         </div>
     </div>
 
     <!-- 하단 쿠키 배너 -->
-    <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 max-w-4xl mx-auto z-30 bg-white/95 backdrop-blur border border-gdHairline shadow-sm rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
-        <p class="text-gdMuted">
-            <strong class="text-gdInk">쿠키 안내:</strong> 로그인 세션 유지를 위한 필수 기능 쿠키만 사용하며 광고 추적은 하지 않습니다.
+    <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 max-w-4xl mx-auto z-30 bg-white/95 backdrop-blur border border-appleHairline rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+        <p class="text-appleMuted">
+            <strong class="text-appleInk font-semibold">쿠키 안내:</strong> 로그인 세션 유지를 위한 필수 기능 쿠키만 사용하며 광고 추적은 하지 않습니다.
         </p>
         <div class="flex items-center space-x-2 shrink-0">
-            <button type="button" onclick="openPolicyModal('cookies')" class="px-3.5 py-1.5 rounded-full border border-gdHairline text-gdInk font-semibold hover:bg-gdSurface">쿠키 정책</button>
-            <button type="button" onclick="document.getElementById('cookie-banner').style.display='none'" class="px-4 py-1.5 gd-pill-primary font-semibold">확인</button>
+            <button type="button" onclick="openPolicyModal('cookies')" class="px-3.5 py-1.5 rounded-full border border-appleHairline text-appleInk font-semibold hover:bg-appleSurface">쿠키 정책</button>
+            <button type="button" onclick="document.getElementById('cookie-banner').style.display='none'" class="px-4 py-1.5 apple-btn-primary font-semibold">확인</button>
         </div>
     </div>
 
     <!-- 푸터 -->
-    <footer class="border-t border-gdHairline bg-gdSurface py-10 mt-16 text-xs sm:text-sm text-gdMuted" role="contentinfo">
+    <footer class="border-t border-appleHairline bg-appleSurface py-10 mt-16 text-xs sm:text-sm text-appleMuted" role="contentinfo">
         <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-                <p class="font-bold text-gdInk mb-1">After-Life (애프터-라이프)</p>
+                <p class="font-semibold text-appleInk mb-1">After-Life (애프터-라이프)</p>
                 <p>전자 위임 및 우체국 e-그린우편을 활용한 사후 행정 대행 플랫폼</p>
                 <p class="mt-1.5 text-xs">© 2026 After-Life. All rights reserved.</p>
             </div>
-            <div class="flex flex-wrap gap-5 text-gdInk font-semibold">
+            <div class="flex flex-wrap gap-5 text-appleInk font-semibold">
                 <button type="button" onclick="openPolicyModal('terms')" class="hover:underline">이용약관</button>
                 <button type="button" onclick="openPolicyModal('privacy')" class="hover:underline">개인정보처리방침</button>
                 <button type="button" onclick="openPolicyModal('refund')" class="hover:underline">환불 정책</button>
@@ -956,10 +954,10 @@
                 updateProgressUI();
             }
 
-            item.className = 'gd-subcard p-5 space-y-2.5';
+            item.className = 'apple-tile p-5 space-y-2.5';
             dot.className = 'w-4 h-4 rounded-full bg-amber-400 inline-block shrink-0 mt-1.5';
             dot.setAttribute('aria-label', '노란색 표시등: 심사 중');
-            badge.className = 'text-xs md:text-sm font-bold text-amber-900 bg-amber-100 px-3.5 py-1.5 rounded-full';
+            badge.className = 'text-xs md:text-sm font-semibold text-amber-900 bg-amber-100 px-3.5 py-1.5 rounded-full';
             badge.textContent = '심사 중';
             desc.className = 'text-xs md:text-sm text-amber-900';
             desc.textContent = '다시 올리기 완료 (' + input.files[0].name + ') · 서류를 확인하고 있습니다.';
@@ -978,7 +976,7 @@
 
             dot.className = 'w-4 h-4 rounded-full bg-amber-400 inline-block shrink-0 mt-1.5';
             dot.setAttribute('aria-label', '노란색 표시등: 심사 중');
-            badge.className = 'text-xs md:text-sm font-bold text-amber-900 bg-amber-100 px-3.5 py-1.5 rounded-full';
+            badge.className = 'text-xs md:text-sm font-semibold text-amber-900 bg-amber-100 px-3.5 py-1.5 rounded-full';
             badge.textContent = '심사 중';
             desc.className = 'text-xs md:text-sm text-amber-900';
             desc.textContent = '파일 올리기 완료 (' + input.files[0].name + ') · 서류를 확인하고 있습니다.';
